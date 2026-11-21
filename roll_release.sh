@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 
 if [[ $1 == "" ]]; then
-    echo "You need to pass a version string"
+    echo "$0: You need to pass a version string"
     exit 1
 fi
+
+[[ $1 =~ ^[0-9]{1,2}\.[0-9]{1,2}\.[0-9]{1,2}$ ]] || echo "$0: Invalid version number" && exit 1
 
 VERSION=${1}
 NVERSION="cozenage-${VERSION}"
