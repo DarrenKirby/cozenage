@@ -20,17 +20,8 @@
 #ifndef COZENAGE_PORTS_H
 #define COZENAGE_PORTS_H
 
-#include "cell.h"
+#include "types.h"
 
-#define R_EOF (-1)
-#define R_ERR (-2)
-#define R_OK 0
-#define UTF8_MAX_LEN 4
-
-
-/* Declare lookup tables for port back ends. */
-extern const PortInterface FileVTable;
-extern const PortInterface MemoryVTable;
 
 /* Input/output and ports. */
 Cell* builtin_current_input_port(const Lex* e, const Cell* a);
