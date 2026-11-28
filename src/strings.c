@@ -75,12 +75,12 @@ static void integer_to_oct_or_hex_string(const int64_t val, char* buf, const uin
     snprintf(buf, CONV_BUF_SIZE, fmt, mag);
 
     if (neg) {
-        size_t len = strlen(buf);
-        // Ensure there is enough space in the buffer to add the minus sign
+        const size_t len = strlen(buf);
+        /* Ensure there is enough space in the buffer to add the minus sign. */
         if (len + 1 < CONV_BUF_SIZE) {
-            // Shift the string and its null terminator 1 byte to the right
+            /* Shift the string and its null terminator 1 byte to the right. */
             memmove(buf + 1, buf, len + 1);
-            // Insert the minus sign at the beginning
+            /* Insert the minus sign at the beginning. */
             buf[0] = '-';
         }
     }
@@ -408,7 +408,7 @@ Cell* builtin_make_string(const Lex* e, const Cell* a)
         memset(buffer, (char)fill_cp, total_bytes);
     } else {
         uint8_t encoded[4];
-        int32_t char_len = utf8_encode(fill_cp, encoded);
+        const int32_t char_len = utf8_encode(fill_cp, encoded);
         total_bytes = char_count * char_len;
         buffer = GC_MALLOC_ATOMIC(total_bytes + 1);
 
@@ -434,9 +434,8 @@ Cell* builtin_make_string(const Lex* e, const Cell* a)
  * (string->list string start end)
  * The string->list procedure returns a newly allocated list of the characters of string between
  * start and end. */
-Cell* builtin_string_list(const Lex* e, const Cell* a)
+Cell* builtin_string_list( [[ maybe_unused ]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_RANGE(a, 1, 3, "string->list");
     if (err) { return err; }
 
@@ -447,10 +446,10 @@ Cell* builtin_string_list(const Lex* e, const Cell* a)
             TYPE_ERR);
     }
 
-    const int32_t str_len = s_cell->char_count;
+    const int64_t str_len = s_cell->char_count;
 
-    int32_t start = 0;
-    int32_t end = str_len;
+    int64_t start = 0;
+    int64_t end = str_len;
 
     if (a->count >= 2) {
         if (a->cell[1]->type != CELL_INTEGER) {
@@ -458,7 +457,7 @@ Cell* builtin_string_list(const Lex* e, const Cell* a)
                 "string->list: start must be an integer",
                 TYPE_ERR);
         }
-        start = (int32_t)a->cell[1]->integer_v;
+        start = a->cell[1]->integer_v;
     }
     if (a->count == 3) {
         if (a->cell[2]->type != CELL_INTEGER) {
@@ -466,7 +465,7 @@ Cell* builtin_string_list(const Lex* e, const Cell* a)
                 "string->list: end must be an integer",
                 TYPE_ERR);
         }
-        end = (int32_t)a->cell[2]->integer_v;
+        end = a->cell[2]->integer_v;
     }
 
     if (start < 0 || end > str_len || start > end) {
@@ -476,11 +475,11 @@ Cell* builtin_string_list(const Lex* e, const Cell* a)
     }
 
     /* Jump to the starting byte offset. */
-    const int32_t byte_index = get_utf8_byte_offset(s_cell, start);
+    const int32_t byte_index = get_utf8_byte_offset(s_cell, (int32_t)start);
 
     Cell* head = make_cell_nil();
-    Cell* tail = nullptr;
-    const int32_t remaining = end - start;
+    Cell** tail = &head;
+    const int64_t remaining = end - start;
 
     const uint8_t *start_ptr = (const uint8_t*)s_cell->str;
     const uint8_t *end_ptr   = start_ptr + s_cell->count;
@@ -496,15 +495,10 @@ Cell* builtin_string_list(const Lex* e, const Cell* a)
         }
 
         Cell* new_pair = make_cell_pair(make_cell_char((int)cp), make_cell_nil());
-        new_pair->len = remaining - i;
+        new_pair->len = (int32_t)remaining - i;
 
-        if (head->type == CELL_NIL) {
-            head = new_pair;
-            tail = new_pair;
-        } else {
-            tail->cdr = new_pair;
-            tail = new_pair;
-        }
+        *tail = new_pair;
+        tail = &new_pair->cdr;
     }
     return head;
 }
@@ -1411,21 +1405,13 @@ Cell* builtin_string_gte_ci(const Lex* e, const Cell* a)
  * rather than a char to allow for multi-char delimiters. */
 Cell* builtin_string_split(const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a, CELL_STRING, "string-split");
     if (err) { return err; }
     err = CHECK_ARITY_RANGE(a, 1, 2, "string-split");
     if (err) { return err; }
 
-    char* sep;
-    int sep_len;
-    if (a->count == 2) {
-        sep = a->cell[1]->str;
-        sep_len = a->cell[1]->char_count;
-    } else {
-        sep = " ";
-        sep_len = 1;
-    }
+    const char* sep = (a->count == 2) ? a->cell[1]->str : " ";
+    const size_t sep_len = strlen(sep);
 
     char* src = a->cell[0]->str;
     Cell* result = make_cell_vector();
