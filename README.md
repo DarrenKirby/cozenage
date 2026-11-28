@@ -1,11 +1,11 @@
 # Cozenage
 
-**Cozenage** is a Scheme-derived, Lisp-like programming language written in C, designed primarily as an educational 
-project and exploratory implementation. It provides a small, expressive core language and is extended through a 
+**Cozenage** is a Scheme-derived, Lisp-like programming language written in C, designed primarily as an educational
+project and exploratory implementation. It provides a small, expressive core language and is extended through a
 growing standard library of dynamically loadable modules.
 
-While Cozenage borrows heavily from Scheme, particularly R5RS and R7RS, it is **not intended to be fully standard-compliant**. 
-Where possible, Cozenage follows Scheme semantics and conventions, but it intentionally deviates from the standards in a 
+While Cozenage borrows heavily from Scheme, particularly R5RS and R7RS, it is **not intended to be fully standard-compliant**.
+Where possible, Cozenage follows Scheme semantics and conventions, but it intentionally deviates from the standards in a
 number of non-trivial ways. These deviations are the result of pragmatic design choices, implementation constraints
 (read: beyond my current technical ability to implement), or deliberate simplifications, and are documented where relevant.
 
@@ -168,7 +168,7 @@ To run the REPL just run the program with no arguments:
 ## Building and Running in Docker
 
 There is a dockerfile provided in the top-level of the source tree for those who may want to try out cozenage before
-commiting to installing the dependencies. And some folks just like using docker anyway. To build the image, 
+commiting to installing the dependencies. And some folks just like using docker anyway. To build the image,
 simply run:
 
     $ docker build -t cozenage .

@@ -25,9 +25,8 @@
 
 /* (hash obj1 obj2 ...)
  * Returns a newly allocated hash object made from key -> value pairs supplied as args. */
-Cell* builtin_hash(const Lex* e, const Cell* a)
+Cell* builtin_hash( [[ maybe_unused ]] const Lex* e, const Cell* a)
 {
-    (void)e;
     if (a->count == 0) {
         /* No args: return an empty hash. */
         return make_cell_hash(nullptr);
@@ -54,9 +53,8 @@ Cell* builtin_hash(const Lex* e, const Cell* a)
 /* (hash-copy hash)
  * Copies the structure of hash into a newly allocated hash object. Note that this is not a deep-copy. The keys and
  * values themselves will not be copied, just the pointers to them. */
-Cell* builtin_hash_copy(const Lex* e, const Cell* a)
+Cell* builtin_hash_copy( [[ maybe_unused ]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "hash-copy");
     if (err) { return err; }
 
@@ -72,9 +70,8 @@ Cell* builtin_hash_copy(const Lex* e, const Cell* a)
 
 /* (hash-clear! hash)
  * Returns the same hash object with all keys and values cleared. */
-Cell* builtin_hash_clear(const Lex* e, const Cell* a)
+Cell* builtin_hash_clear( [[ maybe_unused ]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "hash-clear!");
     if (err) { return err; }
 
@@ -92,9 +89,8 @@ Cell* builtin_hash_clear(const Lex* e, const Cell* a)
  * (hash-get hash key default_val)
  * Returns the value indexed by key in hash, or else raises an index error. If an optional third argument is passed,
  * then that value will be returned if the key does not exist in hash. */
-Cell* builtin_hash_get(const Lex* e, const Cell* a)
+Cell* builtin_hash_get( [[ maybe_unused ]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_RANGE(a, 2, 3, "hash-get");
     if (err) { return err; }
 
@@ -128,9 +124,8 @@ Cell* builtin_hash_get(const Lex* e, const Cell* a)
 
 /* (hash-add! hash obj1 obj2)
  * Adds obj1 as key, and obj2 as value to the hash specified by hash. Raises type error if obj1 is not hashable. */
-Cell* builtin_hash_add(const Lex* e, const Cell* a)
+Cell* builtin_hash_add( [[ maybe_unused ]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 3, "hash-add!");
     if (err) { return err; }
 
@@ -162,9 +157,8 @@ Cell* builtin_hash_add(const Lex* e, const Cell* a)
  * Removes the key obj and associated value from hash, and returns the mutated hash. Raises an index error if object is not
  * a member of hash. If an optional symbol (any symbol) is passed as third arg, the procedure will not raise the
  * index error, but rather just silently return. */
-Cell* builtin_hash_remove(const Lex* e, const Cell* a)
+Cell* builtin_hash_remove( [[ maybe_unused ]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_RANGE(a, 2, 3, "hash-remove!");
     if (err) { return err; }
 
@@ -198,9 +192,8 @@ Cell* builtin_hash_remove(const Lex* e, const Cell* a)
 
 /* (hash-keys hash)
  * Returns a list containing all keys in hash. */
-Cell* builtin_hash_keys(const Lex* e, const Cell* a)
+Cell* builtin_hash_keys( [[ maybe_unused ]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "hash-keys");
     if (err) { return err; }
     const Cell* hash = a->cell[0];
@@ -222,9 +215,8 @@ Cell* builtin_hash_keys(const Lex* e, const Cell* a)
 
 /* (hash-values hash)
  * Returns a list containing all values in hash. */
-Cell* builtin_hash_values(const Lex* e, const Cell* a)
+Cell* builtin_hash_values( [[ maybe_unused ]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "hash-values");
     if (err) { return err; }
     const Cell* hash = a->cell[0];
@@ -247,9 +239,8 @@ Cell* builtin_hash_values(const Lex* e, const Cell* a)
 /* (hash->alist hash)
  * Returns an alist containing all keys and values found in hash, ie: it returns a list where each car field is a
  * (key . value) dotted pair. */
-Cell* builtin_hash_to_alist(const Lex* e, const Cell* a)
+Cell* builtin_hash_to_alist( [[ maybe_unused ]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "hash->alist");
     if (err) { return err; }
     const Cell* hash = a->cell[0];
@@ -273,9 +264,8 @@ Cell* builtin_hash_to_alist(const Lex* e, const Cell* a)
 /* (alist->hash alist)
  * Returns a newly allocated hash object where all key -> value pairs are derived from association list car fields.
  * Raises type error if alist car fields are not dotted pairs. */
-Cell* builtin_alist_to_hash(const Lex* e, const Cell* a)
+Cell* builtin_alist_to_hash( [[ maybe_unused ]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "alist->hash");
     if (err) { return err; }
     const Cell* alist = a->cell[0];

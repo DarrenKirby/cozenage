@@ -31,8 +31,8 @@
 
 char *cozenage_history_path = nullptr;
 
-void load_initial_libraries(const Lex* e, const lib_load_config load_libs) {
-
+void load_initial_libraries(const Lex* e, const lib_load_config load_libs)
+{
     if (load_libs.file) {
         load_library("file", e);
     }
@@ -60,7 +60,8 @@ void load_initial_libraries(const Lex* e, const lib_load_config load_libs) {
 }
 
 
-void init_history_path() {
+void init_history_path()
+{
     char path[PATH_MAX];
     const char *xdg_state = getenv("XDG_STATE_HOME");
     const char *home = getenv("HOME");
@@ -81,7 +82,8 @@ void init_history_path() {
 }
 
 
-static int mkdir_p(const char *path) {
+static int mkdir_p(const char *path)
+{
     char temp[PATH_MAX];
 
     snprintf(temp, sizeof(temp), "%s", path);
@@ -149,7 +151,8 @@ char* tilde_expand(const char* path)
 }
 
 
-void setup_history() {
+void setup_history()
+{
     init_history_path();
 
     /* Isolate the directory part of the path. */

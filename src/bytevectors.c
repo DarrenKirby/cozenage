@@ -26,17 +26,20 @@
 #include <math.h>
 
 
-static long double get_f32(const Cell* bv, const int i) {
+static long double get_f32(const Cell* bv, const int i)
+{
     return ((float*)bv->bv->data)[i];
 }
 
 
-static void set_f32(Cell* bv, const int i, const long double val) {
+static void set_f32(Cell* bv, const int i, const long double val)
+{
     ((float*)bv->bv->data)[i] = (float)val;
 }
 
 
-static void append_f32(Cell* bv, const long double val) {
+static void append_f32(Cell* bv, const long double val)
+{
     if (bv->count == bv->bv->capacity) {
         bv->bv->capacity *= 2;
         bv->bv->data = GC_realloc(bv->bv->data, bv->bv->capacity * sizeof(float));
@@ -55,17 +58,20 @@ static void repr_f32(const Cell* bv, str_buf_t *sb) {
 }
 
 
-static long double get_f64(const Cell* bv, const int i) {
+static long double get_f64(const Cell* bv, const int i)
+{
     return ((double*)bv->bv->data)[i];
 }
 
 
-static void set_f64(Cell* bv, const int i, const long double val) {
+static void set_f64(Cell* bv, const int i, const long double val)
+{
     ((double*)bv->bv->data)[i] = (double)val;
 }
 
 
-static void append_f64(Cell* bv, const long double val) {
+static void append_f64(Cell* bv, const long double val)
+{
     if (bv->count == bv->bv->capacity) {
         bv->bv->capacity *= 2;
         bv->bv->data = GC_realloc(bv->bv->data, bv->bv->capacity * sizeof(double));
@@ -74,7 +80,8 @@ static void append_f64(Cell* bv, const long double val) {
 }
 
 
-static void repr_f64(const Cell* bv, str_buf_t *sb) {
+static void repr_f64(const Cell* bv, str_buf_t *sb)
+{
     sb_append_fmt(sb, "#%s(", "f64");
     for (int i = 0; i < bv->count; i++) {
         sb_append_fmt(sb, "%.15g", ((double*)bv->bv->data)[i]);
@@ -233,9 +240,8 @@ size_t get_bv_width(const bv_t type)
  * (bytevector byte ... symbol)
  * Returns a newly allocated bytevector containing its arguments. If the optional symbol arg is passed (one of 'u8, 's8,
  * 'u16, 's16 etc...) then the bytevector will be initialized as that type. Default is u8. */
-Cell* builtin_bytevector(const Lex* e, const Cell* a)
+Cell* builtin_bytevector( [[ maybe_unused ]] const Lex* e, const Cell* a)
 {
-    (void)e;
     /* Return empty u8 bv if no args. */
     if (a->count == 0) {
         return make_cell_bytevector(BV_U8, 0);
@@ -296,9 +302,8 @@ Cell* builtin_bytevector(const Lex* e, const Cell* a)
 
 /* (bytevector-length bytevector)
  * Returns the length in bytes of bytevector as an exact integer. */
-Cell* builtin_bytevector_length(const Lex* e, const Cell* a)
+Cell* builtin_bytevector_length( [[ maybe_unused ]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "bytevector-length");
     if (err) { return err; }
     err = check_arg_types(a, CELL_BYTEVECTOR, "bytevector-length");
@@ -310,9 +315,8 @@ Cell* builtin_bytevector_length(const Lex* e, const Cell* a)
 
 /* (bytevector-ref bytevector k)
  * Returns the kth byte of bytevector. */
-Cell* builtin_bytevector_ref(const Lex* e, const Cell* a)
+Cell* builtin_bytevector_ref( [[ maybe_unused ]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 2, "bytevector-ref");
     if (err) { return err; }
     if (a->cell[0]->type != CELL_BYTEVECTOR) {
@@ -349,8 +353,8 @@ Cell* builtin_bytevector_ref(const Lex* e, const Cell* a)
 /* (bytevector-set! bytevector k byte)
  * It is an error if k is not a valid index of the bytevector.
  * This procedure stores byte in the kth position of bytevector. */
-Cell* builtin_bytevector_set_bang(const Lex* e, const Cell* a) {
-    (void)e;
+Cell* builtin_bytevector_set_bang( [[ maybe_unused ]] const Lex* e, const Cell* a)
+{
     Cell* err = CHECK_ARITY_EXACT(a, 3, "bytevector-set!");
     if (err) { return err; }
     if (a->cell[0]->type != CELL_BYTEVECTOR) {
@@ -416,9 +420,8 @@ Cell* builtin_bytevector_set_bang(const Lex* e, const Cell* a) {
  * then all elements of the bytevector are initialized to byte, otherwise the contents of each
  * element are set to 0. The optional third symbol argument is one of 'u8 's8 'u16 's16 'u32 or 's32,
  * the default is a regular u8 bytevector.*/
-Cell* builtin_make_bytevector(const Lex* e, const Cell* a)
+Cell* builtin_make_bytevector( [[ maybe_unused ]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_RANGE(a, 1, 3, "make-bytevector");
     if (err) { return err; }
     if (a->cell[0]->type != CELL_INTEGER) {
@@ -499,9 +502,8 @@ Cell* builtin_make_bytevector(const Lex* e, const Cell* a)
  * (bytevector-copy bytevector start)
  * (bytevector-copy bytevector start end)
  * Returns a newly allocated bytevector containing the bytes in bytevector between start and end. */
-Cell* builtin_bytevector_copy(const Lex* e, const Cell* a)
+Cell* builtin_bytevector_copy( [[ maybe_unused ]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_RANGE(a, 1, 3, "bytevector-copy");
     if (err) { return err; }
     if (a->cell[0]->type != CELL_BYTEVECTOR) {
@@ -565,9 +567,8 @@ Cell* builtin_bytevector_copy(const Lex* e, const Cell* a)
  * Copies the bytes of bytevector 'from' between start and end to bytevector 'to' , starting at 'at' . The order in which
  * bytes are copied is unspecified, except that if the source and destination overlap, copying takes place as if the
  * source is first copied into a temporary bytevector and then into the destination. */
-Cell* builtin_bytevector_copy_bang(const Lex* e, const Cell* a)
+Cell* builtin_bytevector_copy_bang( [[ maybe_unused ]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_RANGE(a, 3, 5, "bytevector-copy!");
     if (err) { return err; }
 
@@ -666,9 +667,8 @@ Cell* builtin_bytevector_copy_bang(const Lex* e, const Cell* a)
 /* (bytevector-append bytevector ...)
 * Returns a newly allocated bytevector whose elements are
 the concatenation of the elements in the given byte vectors. */
-Cell* builtin_bytevector_append(const Lex* e, const Cell* a)
+Cell* builtin_bytevector_append( [[ maybe_unused ]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a, CELL_BYTEVECTOR, "bytevector-append");
     if (err) { return err; }
 
@@ -708,9 +708,8 @@ Cell* builtin_bytevector_append(const Lex* e, const Cell* a)
  * (utf8->string bytevector start end)
  * The utf8->string procedure decodes the bytes of a bytevector between start and end and returns the corresponding
  * string. */
-Cell* builtin_utf8_string(const Lex* e, const Cell* a)
+Cell* builtin_utf8_string( [[ maybe_unused ]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_RANGE(a, 1, 3, "utf8->string");
     if (err) { return err; }
 
@@ -793,9 +792,8 @@ Cell* builtin_utf8_string(const Lex* e, const Cell* a)
  * (string->utf8 string start end)
  *  The string->utf8 procedure encodes the characters of a string between start and end and returns the corresponding
  *  bytevector. */
-Cell* builtin_string_utf8(const Lex* e, const Cell* a)
+Cell* builtin_string_utf8( [[ maybe_unused ]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_RANGE(a, 1, 3, "string->utf8");
     if (err) { return err; }
     if (a->cell[0]->type != CELL_STRING) {

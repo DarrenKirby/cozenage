@@ -106,8 +106,7 @@ static Cell* transform_defines_to_bindings(const Cell* inner_defines, Lex* env) 
             Cell* exp = expand(def->cell[2], env);
             if (exp->type == CELL_ERROR) { return exp; }
             cell_add(binding_pair, exp);
-        }
-        else if (target->type == CELL_SEXPR) {
+        } else if (target->type == CELL_SEXPR) {
             /* Case: (define (name args...) body...)
                The name is the first element of the signature S-expr. */
             cell_add(binding_pair, target->cell[0]);

@@ -26,7 +26,7 @@
 typedef struct {
     char *buffer;    /* The data buffer. */
     size_t length;   /* How many bytes are currently used. */
-    size_t capacity; /* How many bytes are allocated. */
+    size_t capacity; /* How many bytes are currently allocated. */
 } str_buf_t;
 
 

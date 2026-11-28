@@ -227,8 +227,8 @@ Cell* lex_make_defmacro(char* name, Cell* formals, Cell* body, Lex* env)
 
 
 /* Dump the global envs for debugging. */
-static Cell* builtin_print_env(const Lex* e, const Cell* a) {
-    (void)a;
+static Cell* builtin_print_env(const Lex* e, [[ maybe_unused ]] const Cell* a)
+{
     debug_print_env((Lex*)e);
     return USP_Obj;
 }

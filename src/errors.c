@@ -29,9 +29,8 @@
 
 /* (error-object? obj)
  * Returns true if its argument is a CELL_ERROR object, else false. */
-Cell* builtin_error_object(const Lex* e, const Cell* a)
+Cell* builtin_error_object( [[ maybe_unused ]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "error-object?");
     if (err) { return err; }
 
@@ -60,8 +59,8 @@ Cell* builtin_error_object(const Lex* e, const Cell* a)
  * If not specified, the default is 0 (GEN_ERROR). An optional third argument is the 'irritant', which is an object that
  * caused the error. Passing this value will result in the object's REPL representation being appended to the error
  * string. */
-Cell* builtin_raise(const Lex* e, const Cell* a) {
-    (void)e;
+Cell* builtin_raise( [[ maybe_unused ]] const Lex* e, const Cell* a)
+{
     Cell* err = CHECK_ARITY_RANGE(a, 1, 3, "raise");
     if (err) { return err; }
 
@@ -134,9 +133,8 @@ static void gc_print_report()
     printf("==========================================\n");
 }
 
-Cell* builtin_gc_report(const Lex* e, const Cell* a) {
-    (void)e;
-    (void)a;
+Cell* builtin_gc_report( [[ maybe_unused ]] const Lex* e, [[ maybe_unused ]] const Cell* a)
+{
     printf("Before collection:\n");
     gc_print_report();
     /* Force a collection */

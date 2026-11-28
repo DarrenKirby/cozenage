@@ -70,9 +70,8 @@ static int compare_rats(const int64_t lhs_num, const int64_t lhs_den,
 
 /* (= z1 z2 z3 ...)
  * Returns true if all arguments are equal. */
-Cell* builtin_eq_op(const Lex* e, const Cell* a)
+Cell* builtin_eq_op( [[ maybe_unused ]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a,
         CELL_INTEGER|CELL_REAL|CELL_RATIONAL|CELL_COMPLEX|CELL_BIGINT,
         "=");
@@ -113,9 +112,8 @@ Cell* builtin_eq_op(const Lex* e, const Cell* a)
 
 /* (> x1 x2 x3 ...)
  * Returns true if each argument is greater than the one that follows. */
-Cell* builtin_gt_op(const Lex* e, const Cell* a)
+Cell* builtin_gt_op( [[ maybe_unused ]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a,
         CELL_INTEGER|CELL_REAL|CELL_RATIONAL|CELL_BIGINT,
         ">");
@@ -157,9 +155,8 @@ Cell* builtin_gt_op(const Lex* e, const Cell* a)
 
 /* (< x1 x2 x3 ...)
  * Returns true if each argument is less than the one that follows. */
-Cell* builtin_lt_op(const Lex* e, const Cell* a)
+Cell* builtin_lt_op( [[ maybe_unused ]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a,
         CELL_INTEGER|CELL_REAL|CELL_RATIONAL|CELL_BIGINT,
         "<");
@@ -201,9 +198,8 @@ Cell* builtin_lt_op(const Lex* e, const Cell* a)
 
 /* (>= x1 x2 x3 ...)
  * Returns true if each argument is greater than or equal to the one that follows. */
-Cell* builtin_gte_op(const Lex* e, const Cell* a)
+Cell* builtin_gte_op( [[ maybe_unused ]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a,
         CELL_INTEGER|CELL_REAL|CELL_RATIONAL|CELL_BIGINT,
         ">=");
@@ -245,9 +241,8 @@ Cell* builtin_gte_op(const Lex* e, const Cell* a)
 
 /* (<= x1 x2 x3 ...)
  * Returns true if each argument is less than or equal to the one that follows. */
-Cell* builtin_lte_op(const Lex* e, const Cell* a)
+Cell* builtin_lte_op( [[ maybe_unused ]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a,
         CELL_INTEGER|CELL_REAL|CELL_RATIONAL|CELL_BIGINT,
         "<=");
@@ -297,9 +292,8 @@ Cell* builtin_lte_op(const Lex* e, const Cell* a)
  * Typically used for symbols and other non-numeric atoms.
  * May not give meaningful results for numbers or characters, since distinct but
  * equal values aren’t guaranteed to be the same object. */
-Cell* builtin_eq(const Lex* e, const Cell* a)
+Cell* builtin_eq( [[ maybe_unused ]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 2, "eq?");
     if (err) { return err; }
 
@@ -441,8 +435,8 @@ static Cell* val_equal(const Lex* e, Cell* x, Cell* y)
  * recursively in lists, vectors, and strings. (equal? '(1 2 3) '(1 2 3)) → true,
  * even though the two lists are distinct objects.
  * Use when: you want to compare data structures by content, not identity.*/
-Cell* builtin_equal(const Lex* e, const Cell* a) {
-    (void)e;
+Cell* builtin_equal(const Lex* e, const Cell* a)
+{
     Cell* err = CHECK_ARITY_EXACT(a, 2, "equal?");
     if (err) { return err; }
     return val_equal(e, a->cell[0], a->cell[1]);
