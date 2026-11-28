@@ -22,6 +22,7 @@
 #include "config.h"
 #include "load_library.h"
 #include "main.h"
+#include "port_io.h"
 #include "ports.h"
 #include "types.h"
 #include "vectors.h"

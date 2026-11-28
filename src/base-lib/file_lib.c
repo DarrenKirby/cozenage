@@ -364,7 +364,6 @@ static Cell* file_mkdir( [[ maybe_unused ]] const Lex* e, const Cell* a)
         return make_cell_error(
             fmt_err("mkdir: %s", strerror(errno)),
             OS_ERR);
-        
     }
     return True_Obj;
 }

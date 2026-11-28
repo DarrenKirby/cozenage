@@ -29,22 +29,26 @@
 
 
 /* bigint promotion check helpers. */
-bool add_will_overflow_i64(const int64_t a, const int64_t b, int64_t *out) {
+bool add_will_overflow_i64(const int64_t a, const int64_t b, int64_t *out)
+{
     return __builtin_add_overflow(a, b, out);
 }
 
 
-bool sub_will_overflow_i64(const int64_t a, const int64_t b, int64_t *out) {
+bool sub_will_overflow_i64(const int64_t a, const int64_t b, int64_t *out)
+{
     return __builtin_sub_overflow(a, b, out);
 }
 
 
-bool mul_will_overflow_i64(const int64_t a, const int64_t b, int64_t *out) {
+bool mul_will_overflow_i64(const int64_t a, const int64_t b, int64_t *out)
+{
     return __builtin_mul_overflow(a, b, out);
 }
 
 
-bool div_will_overflow_i64(const int64_t a, const int64_t b, int64_t *out) {
+bool div_will_overflow_i64(const int64_t a, const int64_t b, int64_t *out)
+{
     if (b == 0) { return true; } /* division by zero. */
     if (a == INT64_MIN && b == -1) { return true; }
     *out = a / b;
@@ -53,7 +57,8 @@ bool div_will_overflow_i64(const int64_t a, const int64_t b, int64_t *out) {
 
 
 /* bigint demotion check helpers. */
-static bool mpz_fits_int64(const mpz_t z) {
+static bool mpz_fits_int64(const mpz_t z)
+{
     mpz_t tmp_max;
     mpz_t tmp_min;
     mpz_init_set_si(tmp_max, 0);
@@ -70,7 +75,8 @@ static bool mpz_fits_int64(const mpz_t z) {
 }
 
 
-static int64_t mpz_get_i64_checked(const mpz_t z) {
+static int64_t mpz_get_i64_checked(const mpz_t z)
+{
     /* If mpz_fits_int64 returns true; then calling this is safe. */
     return mpz_get_si(z);
 }
@@ -103,7 +109,8 @@ Cell* bigint_mul(Cell* a, const Cell* b)
 }
 
 
-Cell* bigint_div(Cell* a, const Cell* b) {
+Cell* bigint_div(Cell* a, const Cell* b)
+{
     mpz_div(*a->bi, *a->bi, *b->bi);
     /* Check if we can demote back to int64_t. */
     if (mpz_fits_int64(*a->bi)) {
@@ -121,7 +128,8 @@ Cell* bigint_abs(Cell* a)
 }
 
 
-Cell* bigint_quo_rem(Cell* a, Cell* b, const qr_t op) {
+Cell* bigint_quo_rem(Cell* a, Cell* b, const qr_t op)
+{
     Cell* result = cell_copy(a);
     Cell* d = nullptr;
     if (b->type == CELL_INTEGER) {
@@ -143,7 +151,8 @@ Cell* bigint_quo_rem(Cell* a, Cell* b, const qr_t op) {
 }
 
 
-Cell* bigint_exact_int_sqrt(Cell* a) {
+Cell* bigint_exact_int_sqrt(Cell* a)
+{
     Cell* rop1 = make_cell_bigint("0", nullptr, BASE_10);
     Cell* rop2 = make_cell_bigint("0", nullptr, BASE_10);
     mpz_sqrtrem(*rop1->bi, *rop2->bi, *a->bi);
@@ -159,7 +168,8 @@ Cell* bigint_exact_int_sqrt(Cell* a) {
 }
 
 
-Cell* bigint_mod(Cell* a, Cell* b) {
+Cell* bigint_mod(Cell* a, Cell* b)
+{
     Cell* result = cell_copy(a);
     if (b->type == CELL_INTEGER) {
         mpz_mod_ui(*result->bi, *a->bi, b->integer_v);
