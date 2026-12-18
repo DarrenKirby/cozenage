@@ -30,9 +30,8 @@
 
 /* (number? obj)
  * Returns #t if obj is a number. Otherwise, #f is returned. */
-Cell* builtin_number_pred(const Lex* e, const Cell* a)
+Cell* builtin_number_pred( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "number?");
     if (err) { return err; }
 
@@ -46,9 +45,8 @@ Cell* builtin_number_pred(const Lex* e, const Cell* a)
 
 /* (boolean? obj)
 * The boolean? predicate returns #t if obj is either #t or #f and returns #f otherwise. */
-Cell* builtin_boolean_pred(const Lex* e, const Cell* a)
+Cell* builtin_boolean_pred( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "boolean?");
     if (err) { return err; }
     return make_cell_boolean(a->cell[0]->type == CELL_BOOLEAN);
@@ -57,9 +55,8 @@ Cell* builtin_boolean_pred(const Lex* e, const Cell* a)
 
 /* (null? obj)
  * Returns #t if obj is the empty list, otherwise returns #f. */
-Cell* builtin_null_pred(const Lex* e, const Cell* a)
+Cell* builtin_null_pred( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "null?");
     if (err) { return err; }
     return make_cell_boolean(a->cell[0]->type == CELL_NIL);
@@ -68,9 +65,8 @@ Cell* builtin_null_pred(const Lex* e, const Cell* a)
 
 /* (pair? obj)
  * The pair? predicate returns #t if obj is a pair, and otherwise returns #f*/
-Cell *builtin_pair_pred(const Lex *e, const Cell *a)
+Cell *builtin_pair_pred( [[maybe_unused]] const Lex *e, const Cell *a)
 {
-    (void) e;
     Cell *err = CHECK_ARITY_EXACT(a, 1, "pair?");
     if (err) { return err; }
     return make_cell_boolean(a->cell[0]->type == CELL_PAIR);
@@ -80,9 +76,8 @@ Cell *builtin_pair_pred(const Lex *e, const Cell *a)
 /* (list? obj)
 * Returns #t if obj is a list. Otherwise, it returns #f. By definition, all lists have finite length
 * and are terminated by the empty list.*/
-Cell* builtin_list_pred(const Lex* e, const Cell* a)
+Cell* builtin_list_pred( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "list?");
     if (err) { return err; }
     /* '() is a list */
@@ -108,9 +103,8 @@ Cell* builtin_list_pred(const Lex* e, const Cell* a)
 
 /* (proc? obj)
  * Returns #t if obj is a lambda or builtin procedure. Otherwise, #f is returned. */
-Cell* builtin_proc_pred(const Lex* e, const Cell* a)
+Cell* builtin_proc_pred( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "procedure?");
     if (err) { return err; }
     return make_cell_boolean(a->cell[0]->type == CELL_PROC);
@@ -119,9 +113,8 @@ Cell* builtin_proc_pred(const Lex* e, const Cell* a)
 
 /* (symbol? obj)
  * Returns #t if obj is a symbol. Otherwise, #f is returned. */
-Cell* builtin_sym_pred(const Lex* e, const Cell* a)
+Cell* builtin_sym_pred( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "symbol?");
     if (err) { return err; }
     return make_cell_boolean(a->cell[0]->type == CELL_SYMBOL);
@@ -130,9 +123,8 @@ Cell* builtin_sym_pred(const Lex* e, const Cell* a)
 
 /* (string? obj)
  * Returns #t if obj is a string. Otherwise, #f is returned. */
-Cell* builtin_string_pred(const Lex* e, const Cell* a)
+Cell* builtin_string_pred( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "string?");
     if (err) { return err; }
     return make_cell_boolean(a->cell[0]->type == CELL_STRING);
@@ -141,9 +133,8 @@ Cell* builtin_string_pred(const Lex* e, const Cell* a)
 
 /* (char? obj)
  * Returns #t if obj is a char. Otherwise, #f is returned. */
-Cell* builtin_char_pred(const Lex* e, const Cell* a)
+Cell* builtin_char_pred( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "char?");
     if (err) { return err; }
     return make_cell_boolean(a->cell[0]->type == CELL_CHAR);
@@ -152,9 +143,8 @@ Cell* builtin_char_pred(const Lex* e, const Cell* a)
 
 /* (vector? obj)
  * Returns #t if obj is a vector. Otherwise, #f is returned. */
-Cell* builtin_vector_pred(const Lex* e, const Cell* a)
+Cell* builtin_vector_pred( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "vector?");
     if (err) { return err; }
     return make_cell_boolean(a->cell[0]->type == CELL_VECTOR);
@@ -163,9 +153,8 @@ Cell* builtin_vector_pred(const Lex* e, const Cell* a)
 
 /* (bytevector? obj)
  * Returns #t if obj is a bytevector. Otherwise, #f is returned. */
-Cell* builtin_bytevector_pred(const Lex* e, const Cell* a)
+Cell* builtin_bytevector_pred( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "bytevector?");
     if (err) { return err; }
     return make_cell_boolean(a->cell[0]->type == CELL_BYTEVECTOR);
@@ -174,9 +163,8 @@ Cell* builtin_bytevector_pred(const Lex* e, const Cell* a)
 
 /* (port? obj)
  * Returns #t if obj is a port. Otherwise, #f is returned. */
-Cell* builtin_port_pred(const Lex* e, const Cell* a)
+Cell* builtin_port_pred( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "port?");
     if (err) { return err; }
     return make_cell_boolean(a->cell[0]->type == CELL_PORT);
@@ -185,9 +173,8 @@ Cell* builtin_port_pred(const Lex* e, const Cell* a)
 
 /* (set? obj)
  * Returns #t if obj is a set. Otherwise, #f is returned. */
-Cell* builtin_set_pred(const Lex* e, const Cell* a)
+Cell* builtin_set_pred( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "set?");
     if (err) { return err; }
     return make_cell_boolean(a->cell[0]->type == CELL_SET);
@@ -196,9 +183,8 @@ Cell* builtin_set_pred(const Lex* e, const Cell* a)
 
 /* (hash? obj)
  * Returns #t if obj is a hash. Otherwise, #f is returned. */
-Cell* builtin_hash_pred(const Lex* e, const Cell* a)
+Cell* builtin_hash_pred( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "hash?");
     if (err) { return err; }
     return make_cell_boolean(a->cell[0]->type == CELL_HASH);
@@ -207,9 +193,8 @@ Cell* builtin_hash_pred(const Lex* e, const Cell* a)
 
 /* (eof-object? obj)
  * Returns #t if obj is the EOF! object. Otherwise, #f is returned. */
-Cell* builtin_eof_pred(const Lex* e, const Cell* a)
+Cell* builtin_eof_pred( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "eof-object?");
     if (err) { return err; }
     return make_cell_boolean(a->cell[0]->type == CELL_EOF);
@@ -222,9 +207,8 @@ Cell* builtin_eof_pred(const Lex* e, const Cell* a)
 
 
 /* 'exact?' -> CELL_BOOLEAN -  */
-Cell* builtin_exact_pred(const Lex* e, const Cell* a)
+Cell* builtin_exact_pred( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a,
         CELL_INTEGER|CELL_REAL|CELL_RATIONAL|CELL_COMPLEX|CELL_BIGINT,
         "exact?");
@@ -240,9 +224,8 @@ Cell* builtin_exact_pred(const Lex* e, const Cell* a)
 
 
 /* 'inexact?' -> CELL_BOOLEAN -  */
-Cell* builtin_inexact_pred(const Lex* e, const Cell* a)
+Cell* builtin_inexact_pred( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a,
         CELL_INTEGER|CELL_REAL|CELL_RATIONAL|CELL_COMPLEX|CELL_BIGINT,
         "inexact?");
@@ -263,9 +246,8 @@ Cell* builtin_inexact_pred(const Lex* e, const Cell* a)
 
 
 /* 'complex?' -> CELL_BOOLEAN - R7RS compliant */
-Cell* builtin_complex(const Lex* e, const Cell* a)
+Cell* builtin_complex( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "complex?");
     if (err) { return err; }
 
@@ -279,9 +261,8 @@ Cell* builtin_complex(const Lex* e, const Cell* a)
 
 
 /* 'real?' -> CELL_BOOLEAN - R7RS compliant */
-Cell* builtin_real(const Lex* e, const Cell* a)
+Cell* builtin_real( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "real?");
     if (err) { return err; }
 
@@ -302,9 +283,8 @@ Cell* builtin_real(const Lex* e, const Cell* a)
 
 
 /* 'rational?' -> CELL_BOOLEAN - R7RS compliant */
-Cell* builtin_rational(const Lex* e, const Cell* a)
+Cell* builtin_rational( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "rational?");
     if (err) { return err; }
 
@@ -337,9 +317,8 @@ Cell* builtin_rational(const Lex* e, const Cell* a)
 
 
 /* 'integer?' -> CELL_BOOLEAN - R7RS compliant */
-Cell* builtin_integer(const Lex* e, const Cell* a)
+Cell* builtin_integer( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "integer?");
     if (err) { return err; }
     return make_cell_boolean(cell_is_integer(a->cell[0]));
@@ -347,9 +326,8 @@ Cell* builtin_integer(const Lex* e, const Cell* a)
 
 
 /* 'exact-integer?' -> CELL_BOOLEAN - R7RS compliant */
-Cell* builtin_exact_integer(const Lex* e, const Cell* a)
+Cell* builtin_exact_integer( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "exact-integer?");
     if (err) { return err; }
 
@@ -359,9 +337,8 @@ Cell* builtin_exact_integer(const Lex* e, const Cell* a)
 }
 
 
-Cell* builtin_bigint(const Lex* e, const Cell* a)
+Cell* builtin_bigint( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "bigint?");
     if (err) { return err; }
 
@@ -372,9 +349,8 @@ Cell* builtin_bigint(const Lex* e, const Cell* a)
 }
 
 
-Cell* builtin_bigrat(const Lex* e, const Cell* a)
+Cell* builtin_bigrat( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "bigrat?");
     if (err) { return err; }
 
@@ -385,9 +361,8 @@ Cell* builtin_bigrat(const Lex* e, const Cell* a)
 }
 
 
-Cell* builtin_bigfloat(const Lex* e, const Cell* a)
+Cell* builtin_bigfloat( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "bigfloat?");
     if (err) { return err; }
 
@@ -403,9 +378,8 @@ Cell* builtin_bigfloat(const Lex* e, const Cell* a)
  * ---------------------------------------*/
 
 /* 'zero?' -> CELL_BOOLEAN - returns #t if arg is == 0 else #f */
-Cell* builtin_zero(const Lex* e, const Cell* a)
+Cell* builtin_zero( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a,
         CELL_INTEGER|CELL_REAL|CELL_RATIONAL|CELL_COMPLEX|CELL_BIGINT,
         "zero?");
@@ -426,9 +400,8 @@ Cell* builtin_zero(const Lex* e, const Cell* a)
 
 
 /* 'positive?' -> CELL_BOOLEAN - returns #t if arg is > 0 else #f */
-Cell* builtin_positive(const Lex* e, const Cell* a)
+Cell* builtin_positive( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a,
         CELL_INTEGER|CELL_REAL|CELL_RATIONAL|CELL_COMPLEX|CELL_BIGINT,
         "positive?");
@@ -452,9 +425,8 @@ Cell* builtin_positive(const Lex* e, const Cell* a)
 
 
 /* 'negative?' -> CELL_BOOLEAN - returns #t if arg is < 0 else #f */
-Cell* builtin_negative(const Lex* e, const Cell* a)
+Cell* builtin_negative( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a,
         CELL_INTEGER|CELL_REAL|CELL_RATIONAL|CELL_COMPLEX|CELL_BIGINT,
         "negative?");
@@ -478,9 +450,8 @@ Cell* builtin_negative(const Lex* e, const Cell* a)
 
 
 /* 'odd?' -> CELL_BOOLEAN - returns #t if arg is an odd integer else #f */
-Cell* builtin_odd(const Lex* e, const Cell* a)
+Cell* builtin_odd( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a,
         CELL_INTEGER|CELL_REAL|CELL_RATIONAL|CELL_COMPLEX|CELL_BIGINT,
         "odd?");
@@ -499,9 +470,8 @@ Cell* builtin_odd(const Lex* e, const Cell* a)
 
 
 /* 'even?' -> CELL_BOOLEAN - returns #t if arg is an even integer else #f */
-Cell* builtin_even(const Lex* e, const Cell* a)
+Cell* builtin_even( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a,
         CELL_INTEGER|CELL_REAL|CELL_RATIONAL|CELL_COMPLEX|CELL_BIGINT,
         "even?");
@@ -525,8 +495,8 @@ Cell* builtin_even(const Lex* e, const Cell* a)
 
 /* (false? obj)
  * Returns true if obj is literal #false, else returns false. */
-Cell* builtin_false_pred(const Lex* e, const Cell* a) {
-    (void)e;
+Cell* builtin_false_pred( [[maybe_unused]] const Lex* e, const Cell* a)
+{
     Cell* err = CHECK_ARITY_EXACT(a, 1, "false?");
     if (err) { return err; }
     if (a->cell[0] == False_Obj) {
@@ -538,8 +508,8 @@ Cell* builtin_false_pred(const Lex* e, const Cell* a) {
 
 /* (true? obj)
  * Returns true if obj is literal #true, else returns false. */
-Cell* builtin_true_pred(const Lex* e, const Cell* a) {
-    (void)e;
+Cell* builtin_true_pred( [[maybe_unused]] const Lex* e, const Cell* a)
+{
     Cell* err = CHECK_ARITY_EXACT(a, 1, "true?");
     if (err) { return err; }
     if (a->cell[0] == True_Obj) {

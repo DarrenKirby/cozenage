@@ -35,7 +35,8 @@
 #define CONV_BUF_SIZE 128
 
 
-static int string_compare(const Cell* a, const Cell* b) {
+static int string_compare(const Cell* a, const Cell* b)
+{
     const int32_t min_len = (a->count < b->count) ? a->count : b->count;
     const int res = memcmp(a->str, b->str, min_len);
     if (res != 0) { return res; }
@@ -47,7 +48,8 @@ static int string_compare(const Cell* a, const Cell* b) {
 
 
 /* Helper for radix 2 number->string call. */
-static void integer_to_binary_string(const int64_t val, char* buf) {
+static void integer_to_binary_string(const int64_t val, char* buf)
+{
     if (val == 0) { strncpy(buf, "0", CONV_BUF_SIZE); return; }
     char temp[CONV_BUF_SIZE];
     int i = 0;
@@ -66,7 +68,8 @@ static void integer_to_binary_string(const int64_t val, char* buf) {
 
 
 /* Helper for radix 8 and 16 number->string call. */
-static void integer_to_oct_or_hex_string(const int64_t val, char* buf, const uint8_t radix) {
+static void integer_to_oct_or_hex_string(const int64_t val, char* buf, const uint8_t radix)
+{
     const bool neg = val < 0;
     const unsigned long long mag = neg ? -(unsigned long long)val
                                  : (unsigned long long)val;
@@ -94,9 +97,8 @@ static void integer_to_oct_or_hex_string(const int64_t val, char* buf, const uin
 
 /* (string char ... )
  * Returns a newly allocated string composed of the arguments. It is analogous to list. */
-Cell* builtin_string(const Lex* e, const Cell* a)
+Cell* builtin_string( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a, CELL_CHAR, "string");
     if (err) { return err; }
 
@@ -137,9 +139,8 @@ Cell* builtin_string(const Lex* e, const Cell* a)
 
 /* (string-length string)
  * Returns the number of characters in the given string. */
-Cell* builtin_string_length(const Lex* e, const Cell* a)
+Cell* builtin_string_length( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "string-length");
     if (err) { return err; }
     if (a->cell[0]->type != CELL_STRING) {
@@ -152,9 +153,8 @@ Cell* builtin_string_length(const Lex* e, const Cell* a)
 
 
 /* (string=? s1 s2 s3 ...) */
-Cell* builtin_string_eq_pred(const Lex* e, const Cell* a)
+Cell* builtin_string_eq_pred( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a, CELL_STRING, "string=?");
     if (err) { return err; }
 
@@ -185,9 +185,8 @@ Cell* builtin_string_eq_pred(const Lex* e, const Cell* a)
 }
 
 
-Cell* builtin_string_lt_pred(const Lex* e, const Cell* a)
+Cell* builtin_string_lt_pred( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a, CELL_STRING, "string<?");
     if (err) { return err; }
     if (a->count < 2) { return True_Obj; }
@@ -206,9 +205,8 @@ Cell* builtin_string_lt_pred(const Lex* e, const Cell* a)
 }
 
 
-Cell* builtin_string_lte_pred(const Lex* e, const Cell* a)
+Cell* builtin_string_lte_pred( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a, CELL_STRING, "string<=?");
     if (err) { return err; }
     if (a->count < 2) { return True_Obj; }
@@ -225,9 +223,8 @@ Cell* builtin_string_lte_pred(const Lex* e, const Cell* a)
 }
 
 
-Cell* builtin_string_gt_pred(const Lex* e, const Cell* a)
+Cell* builtin_string_gt_pred( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a, CELL_STRING, "string>?");
     if (err) { return err; }
     if (a->count < 2) { return True_Obj; }
@@ -246,9 +243,8 @@ Cell* builtin_string_gt_pred(const Lex* e, const Cell* a)
 }
 
 
-Cell* builtin_string_gte_pred(const Lex* e, const Cell* a)
+Cell* builtin_string_gte_pred( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a, CELL_STRING, "string>=?");
     if (err) { return err; }
     if (a->count < 2) { return True_Obj; }
@@ -268,9 +264,8 @@ Cell* builtin_string_gte_pred(const Lex* e, const Cell* a)
 /* (string-append string ...)
  * Returns a newly allocated string whose characters are the concatenation of the characters in the
  * given strings. */
-Cell* builtin_string_append(const Lex* e, const Cell* a)
+Cell* builtin_string_append( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a, CELL_STRING, "string-append");
     if (err) { return err; }
 
@@ -318,9 +313,8 @@ Cell* builtin_string_append(const Lex* e, const Cell* a)
 * It is an error if k is not a valid index of string. The string-ref procedure returns character k
 * of string using zero-origin indexing. There is no requirement for this procedure to execute in
 * constant time. */
-Cell* builtin_string_ref(const Lex* e, const Cell* a)
+Cell* builtin_string_ref( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 2, "string-ref");
     if (err) { return err; }
 
@@ -367,9 +361,8 @@ Cell* builtin_string_ref(const Lex* e, const Cell* a)
  * The make-string procedure returns a newly allocated string of length k. If char is given, then
  * all the characters of the string are initialized to char, otherwise the contents of the string
  * are initialized to a space: " " aka 0x0020. */
-Cell* builtin_make_string(const Lex* e, const Cell* a)
+Cell* builtin_make_string( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_RANGE(a, 1, 2, "make-string");
     if (err) { return err; }
 
@@ -508,9 +501,8 @@ Cell* builtin_string_list( [[ maybe_unused ]] const Lex* e, const Cell* a)
  * It is an error if any element of list is not a character. list->string returns a newly allocated
  * string formed from the elements in the list. Order is preserved. string->list and list->string
  * are inverses so far as equal? is concerned. */
-Cell* builtin_list_string(const Lex* e, const Cell* a)
+Cell* builtin_list_string( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "list-if (err) return err;>string");
     if (err) { return err; }
 
@@ -575,9 +567,8 @@ Cell* builtin_list_string(const Lex* e, const Cell* a)
  * The substring procedure returns a newly allocated string formed from the characters of string
  * beginning with index start and ending with index end. This is equivalent to calling string-copy
  * with the same arguments, but is provided for backward compatibility and stylistic flexibility. */
-Cell* builtin_substring(const Lex* e, const Cell* a)
+Cell* builtin_substring( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 3, "substring");
     if (err) { return err; }
 
@@ -642,9 +633,8 @@ Cell* builtin_substring(const Lex* e, const Cell* a)
 /* (string-set! string k char)
  * It is an error if k is not a valid index of string. The string-set! procedure stores char in
  * element k of string. */
-Cell* builtin_string_set_bang(const Lex* e, const Cell* a)
+Cell* builtin_string_set_bang( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 3, "string-set!");
     if (err) { return err; }
 
@@ -724,9 +714,8 @@ Cell* builtin_string_set_bang(const Lex* e, const Cell* a)
  * (string-copy string start )
  * (string-copy string start end )
  * Returns a newly allocated copy of the part of the given string between start and end. */
-Cell* builtin_string_copy(const Lex* e, const Cell* a)
+Cell* builtin_string_copy( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_RANGE(a, 1, 3, "string-copy");
     if (err) { return err; }
 
@@ -813,9 +802,8 @@ Cell* builtin_string_copy(const Lex* e, const Cell* a)
  * source is first copied into a temporary string and then into the destination. This can be
  * achieved without allocating storage by making sure to copy in the correct direction in such
  * circumstances. */
-Cell* builtin_string_copy_bang(const Lex* e, const Cell* a)
+Cell* builtin_string_copy_bang( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_RANGE(a, 3, 5, "string-copy!");
     if (err) { return err; }
 
@@ -918,8 +906,8 @@ Cell* builtin_string_copy_bang(const Lex* e, const Cell* a)
  * (string-fill! string fill start end)
  * It is an error if fill is not a character. The string-fill! procedure stores fill in the elements
  * of string between start and end. */
-Cell* builtin_string_fill_bang(const Lex* e, const Cell* a) {
-    (void)e;
+Cell* builtin_string_fill_bang( [[maybe_unused]] const Lex* e, const Cell* a)
+{
     Cell* err = CHECK_ARITY_RANGE(a, 2, 4, "string-fill!");
     if (err) { return err; }
 
@@ -1012,9 +1000,8 @@ Cell* builtin_string_fill_bang(const Lex* e, const Cell* a) {
  * (e.g. "#o177"). If radix is not supplied, then the default radix is 10. If string is not a syntactically valid
  * notation for a number, or would result in a number that the implementation cannot represent, then string->number
  * returns #f. An error is never signalled due to the content of string. */
-Cell* builtin_string_number(const Lex* e, const Cell* a)
+Cell* builtin_string_number( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_RANGE(a, 1, 2, "string->number");
     if (err) { return err; }
 
@@ -1100,9 +1087,8 @@ Cell* builtin_string_number(const Lex* e, const Cell* a)
  * point, then the result contains a decimal point and is expressed using the minimum number of digits (exclusive of
  * exponent and trailing zeroes) needed to make the above expression true; otherwise the format of the result is
  * unspecified. The result returned by number->string never contains an explicit radix prefix. */
-Cell* builtin_number_string(const Lex* e, const Cell* a)
+Cell* builtin_number_string( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_RANGE(a, 1, 2, "number->string");
     if (err) { return err; }
 
@@ -1154,9 +1140,8 @@ Cell* builtin_number_string(const Lex* e, const Cell* a)
  * argument may be returned. */
 
 /* (string-downcase string) */
-Cell* builtin_string_downcase(const Lex* e, const Cell* a)
+Cell* builtin_string_downcase( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a, CELL_STRING, "string-downcase");
     if (err) { return err; }
     err = CHECK_ARITY_EXACT(a, 1, "string-downcase");
@@ -1193,9 +1178,8 @@ Cell* builtin_string_downcase(const Lex* e, const Cell* a)
 
 
 /* (string-upcase string) */
-Cell* builtin_string_upcase(const Lex* e, const Cell* a)
+Cell* builtin_string_upcase( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a, CELL_STRING, "string-upcase");
     if (err) { return err; }
     err = CHECK_ARITY_EXACT(a, 1, "string-upcase");
@@ -1203,10 +1187,11 @@ Cell* builtin_string_upcase(const Lex* e, const Cell* a)
 
     UErrorCode status = U_ZERO_ERROR;
     UChar* src = convert_to_utf16(a->cell[0]->str);
-    if (!src) { return make_cell_error(
-        "string-upcase: malformed UTF-8 string",
-        VALUE_ERR);
-}
+    if (!src) {
+        return make_cell_error(
+            "string-upcase: malformed UTF-8 string",
+            VALUE_ERR);
+    }
 
     const int32_t src_len = u_countChar32(src, -1);
 
@@ -1232,9 +1217,8 @@ Cell* builtin_string_upcase(const Lex* e, const Cell* a)
 
 
 /* (string-foldcase string) */
-Cell* builtin_string_foldcase(const Lex* e, const Cell* a)
+Cell* builtin_string_foldcase( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a, CELL_STRING, "string-foldcase");
     if (err) { return err; }
     err = CHECK_ARITY_EXACT(a, 1, "string-foldcase");
@@ -1242,10 +1226,11 @@ Cell* builtin_string_foldcase(const Lex* e, const Cell* a)
 
     UErrorCode status = U_ZERO_ERROR;
     UChar* src = convert_to_utf16(a->cell[0]->str);
-    if (!src) { return make_cell_error(
-        "string-foldcase: malformed UTF-8 string",
-        VALUE_ERR);
-}
+    if (!src) {
+        return make_cell_error(
+            "string-foldcase: malformed UTF-8 string",
+            VALUE_ERR);
+    }
 
     const int32_t src_len = u_countChar32(src, -1);
 
@@ -1272,9 +1257,8 @@ Cell* builtin_string_foldcase(const Lex* e, const Cell* a)
 /* (string-ci=? string1 string2 string3 ... )
 * Returns #t if, after case-folding, all the strings are the same length and contain the same
 * characters in the same positions, otherwise returns #f.*/
-Cell* builtin_string_equal_ci(const Lex* e, const Cell* a)
+Cell* builtin_string_equal_ci( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a, CELL_STRING, "string-ci=?");
     if (err) { return err; }
 
@@ -1300,9 +1284,8 @@ Cell* builtin_string_equal_ci(const Lex* e, const Cell* a)
 
 
 /* (string-ci<? string1 string2 string3 ... ) */
-Cell* builtin_string_lt_ci(const Lex* e, const Cell* a)
+Cell* builtin_string_lt_ci( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a, CELL_STRING, "string-ci<?");
     if (err) { return err; }
 
@@ -1325,9 +1308,8 @@ Cell* builtin_string_lt_ci(const Lex* e, const Cell* a)
 
 
 /* (string-ci<=? string1 string2 string3 ... ) */
-Cell* builtin_string_lte_ci(const Lex* e, const Cell* a)
+Cell* builtin_string_lte_ci( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a, CELL_STRING, "string-ci<=?");
     if (err) { return err; }
 
@@ -1350,9 +1332,8 @@ Cell* builtin_string_lte_ci(const Lex* e, const Cell* a)
 
 
 /* (string-ci>? string1 string2 string3 ... ) */
-Cell* builtin_string_gt_ci(const Lex* e, const Cell* a)
+Cell* builtin_string_gt_ci( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a, CELL_STRING, "string-ci>?");
     if (err) { return err; }
 
@@ -1375,9 +1356,8 @@ Cell* builtin_string_gt_ci(const Lex* e, const Cell* a)
 
 
 /* (string-ci>=? string1 string2 string3 ... ) */
-Cell* builtin_string_gte_ci(const Lex* e, const Cell* a)
+Cell* builtin_string_gte_ci( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a, CELL_STRING, "string-ci>=?");
     if (err) { return err; }
 
@@ -1455,8 +1435,8 @@ Cell* builtin_string_split(const Lex* e, const Cell* a)
  * Returns a string with each sub-string in list-of-strings joined
  * by string delim. list-of-strings must be a proper list. An empty
  * list arg will return an empty string no matter the delim. */
-Cell* builtin_string_join(const Lex* e, const Cell* a) {
-    (void)e;
+Cell* builtin_string_join( [[maybe_unused]] const Lex* e, const Cell* a)
+{
     Cell* err = CHECK_ARITY_RANGE(a, 1, 2, "string-join");
     if (err) { return err; }
 

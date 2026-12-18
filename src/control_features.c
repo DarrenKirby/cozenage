@@ -66,7 +66,7 @@ Cell* builtin_eval(const Lex* e, const Cell* a)
 /* (apply proc arg1 ... args)
  * The apply procedure calls proc with the elements of the list (append (list arg1 ... ) args)
  * as the actual arguments. */
-Cell* builtin_apply( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_apply( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_MIN(a, 2, "apply");
     if (err) { return err; }
@@ -108,7 +108,7 @@ Cell* builtin_apply( [[ maybe_unused ]] const Lex* e, const Cell* a)
 * than one list is given and not all lists have the same length, map terminates when the shortest list runs out. The
 * lists can be circular, but it is an error if all of them are circular. It is an error for proc to mutate any of the
 * lists. */
-Cell* builtin_map( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_map( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_MIN(a, 2, "map");
     if (err) { return err; }
@@ -210,7 +210,7 @@ Cell* builtin_map( [[ maybe_unused ]] const Lex* e, const Cell* a)
 * vector-map procedure applies proc element-wise to the elements of the vectors and returns a vector of the results,
 * in order. If more than one vector is given and not all vectors have the same length, vector-map terminates when the
 * shortest vector runs out. */
-Cell* builtin_vector_map( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_vector_map( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_MIN(a, 2, "vector-map");
     if (err) { return err; }
@@ -279,7 +279,7 @@ Cell* builtin_vector_map( [[ maybe_unused ]] const Lex* e, const Cell* a)
  * The string-map procedure applies proc element-wise to the elements of the strings and returns a string of the
  * results, in order. If more than one string is given and not all strings have the same length, string-map terminates
  * when the shortest string runs out. */
-Cell* builtin_string_map( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_string_map( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_MIN(a, 2, "string-map");
     if (err) { return err; }
@@ -380,7 +380,7 @@ Cell* builtin_string_map( [[ maybe_unused ]] const Lex* e, const Cell* a)
 /* (for-each proc list1 list2 ... )
  * The arguments to for-each are like the arguments to map, but for-each calls proc for its side effects
  * rather than for its values. */
-Cell* builtin_foreach( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_foreach( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_MIN(a, 2, "for-each");
     if (err) { return err; }
@@ -450,7 +450,7 @@ Cell* builtin_foreach( [[ maybe_unused ]] const Lex* e, const Cell* a)
 /* (vector-for-each proc vector1 vector2 ... )
  * The arguments to vector-for-each are like the arguments to vector-map, but vector-for-each calls proc for its side
  * effects rather than for its values. */
-Cell* builtin_vector_foreach( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_vector_foreach( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_MIN(a, 2, "vector-for-each");
     if (err) { return err; }
@@ -503,7 +503,7 @@ Cell* builtin_vector_foreach( [[ maybe_unused ]] const Lex* e, const Cell* a)
 /* (string-for-each proc string1 string2 ... )
  * The arguments to string-for-each are like the arguments to string-map, but string-for-each calls proc for its side
  * effects rather than for its values. */
-Cell* builtin_string_foreach( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_string_foreach( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_MIN(a, 2, "string-for-each");
     if (err) { return err; }
@@ -600,7 +600,7 @@ Cell* builtin_load(const Lex* e, const Cell* a)
  * Terminates the running program. An optional boolean or integer value may be passed to denote the exit
  * status. #true = exit(0), and #false = exit(1). An integer argument will be directly passed as the exit code to the
  * system. */
-Cell* builtin_exit( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_exit( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = check_arg_types(a, CELL_INTEGER|CELL_BOOLEAN, "exit");
     if (err) { return err; }
@@ -630,7 +630,7 @@ Cell* builtin_exit( [[ maybe_unused ]] const Lex* e, const Cell* a)
  * that these are not the arguments passed to cozenage, but rather, a method for passing arguments to be used within a
  * script or program interpreted by cozenage. Therefore, two dashes '--' must be used to separate cozenage args from
  * script arguments. The zeroeth value of this list is always the script name. */
-Cell* builtin_command_line( [[ maybe_unused ]] const Lex* e, [[ maybe_unused ]] const Cell* a)
+Cell* builtin_command_line( [[maybe_unused]] const Lex* e, [[maybe_unused]] const Cell* a)
 {
     /* Return empty list if using REPL. */
     if (is_repl) {

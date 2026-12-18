@@ -93,9 +93,8 @@ Cell* map_logic(const Cell* proc, const Cell* h_table, const Lex* e, const bool 
 /* (set obj ...)
 * Returns a newly allocated set whose elements contain the given arguments.
 * It is analogous to list. Raises type error if any of the objects are not hashable. */
-Cell* builtin_set(const Lex* e, const Cell* a)
+Cell* builtin_set( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     if (a->count == 0) {
         return make_cell_set(nullptr);
     }
@@ -117,9 +116,8 @@ Cell* builtin_set(const Lex* e, const Cell* a)
 /* (set-copy set)
  * Copies the structure of set into a newly allocated set object. Note that this is not a deep-copy. The keys
  * themselves will not be copied, just the pointers to them. */
-Cell* builtin_set_copy(const Lex* e, const Cell* a)
+Cell* builtin_set_copy( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "set-copy");
     if (err) { return err; }
     const Cell* set = a->cell[0];
@@ -135,9 +133,8 @@ Cell* builtin_set_copy(const Lex* e, const Cell* a)
 
 /* (set-clear! set)
  * Returns the same set object with all keys cleared. */
-Cell* builtin_set_clear(const Lex* e, const Cell* a)
+Cell* builtin_set_clear( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "set-clear!");
     if (err) { return err; }
 
@@ -155,9 +152,8 @@ Cell* builtin_set_clear(const Lex* e, const Cell* a)
  * Adds an arbitrary number of objects to set. obj may be any hashable type, or compound types list and vector, in which
  * case the members of list or vector objects will be added to set. Raises type error if any object, or any member of a
  * list or vector argument is non-hashable. */
-Cell* builtin_set_add(const Lex* e, const Cell* a)
+Cell* builtin_set_add( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_MIN(a, 2, "set-add!");
     if (err) { return err; }
 
@@ -213,9 +209,8 @@ Cell* builtin_set_add(const Lex* e, const Cell* a)
  * Removes obj from set, and returns the mutated set. Raises an index error if object is not a member of set. If an
  * optional symbol (any symbol) is passed as third arg, the procedure will not raise the index error, but rather
  * silently return. */
-Cell* builtin_set_remove(const Lex* e, const Cell* a)
+Cell* builtin_set_remove( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_RANGE(a, 2, 3, "set-remove!");
     if (err) { return err; }
 
@@ -244,9 +239,8 @@ Cell* builtin_set_remove(const Lex* e, const Cell* a)
 
 /* (set-member? set obj)
  * Returns #true if obj is a member of set (ie: obj ∈ set), else #false. */
-Cell* builtin_set_member(const Lex* e, const Cell* a)
+Cell* builtin_set_member( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 2, "set-member?");
     if (err) { return err; }
     const Cell* set = a->cell[0];
@@ -265,9 +259,8 @@ Cell* builtin_set_member(const Lex* e, const Cell* a)
 /* (set-disjoint? set1 set2)
  * Returns #true if the two sets are completely disjoint, that is, if they do not share any members. Otherwise,
  * returns #false. */
-Cell* builtin_set_is_disjoint(const Lex* e, const Cell* a)
+Cell* builtin_set_is_disjoint( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 2, "set-disjoint?");
     if (err) { return err; }
     err = check_arg_types(a, CELL_SET, "set-disjoint?");
@@ -288,9 +281,8 @@ Cell* builtin_set_is_disjoint(const Lex* e, const Cell* a)
 
 /* (set-subset? set1 set2)
  * Returns #true if all members of set1 are also contained in set2, else, returns #false. */
-Cell* builtin_set_is_subset(const Lex* e, const Cell* a)
+Cell* builtin_set_is_subset( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 2, "set-subset?");
     if (err) { return err; }
     err = check_arg_types(a, CELL_SET, "set-subset?");
@@ -311,9 +303,8 @@ Cell* builtin_set_is_subset(const Lex* e, const Cell* a)
 
 /* (set-is-superset? set1 set2)
  * Returns #true if set1 contains all members of set2, else, returns #false. */
-Cell* builtin_set_is_superset(const Lex* e, const Cell* a)
+Cell* builtin_set_is_superset( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 2, "set-superset?");
     if (err) { return err; }
     err = check_arg_types(a, CELL_SET, "set-superset?");
@@ -334,9 +325,8 @@ Cell* builtin_set_is_superset(const Lex* e, const Cell* a)
 
 /* (set-union set1 set2)
  * Returns the union of set1 and set2 (ie: set1 ∪ set2) as a newly allocated set object. */
-Cell* builtin_set_union(const Lex* e, const Cell* a)
+Cell* builtin_set_union( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 2, "set-union");
     if (err) { return err; }
     err = check_arg_types(a, CELL_SET, "set-union");
@@ -361,9 +351,8 @@ Cell* builtin_set_union(const Lex* e, const Cell* a)
 
 /* (set-union! set1 set2)
  * Returns set1 mutated to the union of set1 and set2 (ie: set1 ∪ set2). */
-Cell* builtin_set_union_bang(const Lex* e, const Cell* a)
+Cell* builtin_set_union_bang( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 2, "set-union!");
     if (err) { return err; }
     err = check_arg_types(a, CELL_SET, "set-union!");
@@ -382,9 +371,8 @@ Cell* builtin_set_union_bang(const Lex* e, const Cell* a)
 
 /* (set-intersection set1 set2)
  * Returns the intersection of set1 and set2 (ie: set1 ∩ set2) as a newly allocated set object. */
-Cell* builtin_set_intersection(const Lex* e, const Cell* a)
+Cell* builtin_set_intersection( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 2, "set-intersection");
     if (err) { return err; }
     err = check_arg_types(a, CELL_SET, "set-intersection");
@@ -406,9 +394,8 @@ Cell* builtin_set_intersection(const Lex* e, const Cell* a)
 
 /* (set-intersection! set1 set2)
  * Returns set1 mutated to the intersection of set1 and set2 (ie: set1 ∩ set2). */
-Cell* builtin_set_intersection_bang(const Lex* e, const Cell* a)
+Cell* builtin_set_intersection_bang( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 2, "set-intersection!");
     if (err) { return err; }
     err = check_arg_types(a, CELL_SET, "set-intersection!");
@@ -429,9 +416,8 @@ Cell* builtin_set_intersection_bang(const Lex* e, const Cell* a)
 
 /* (set-difference set1 set2)
  * Returns the difference of set1 and set2 (ie: set1 - set2) as a newly allocated set object. */
-Cell* builtin_set_difference(const Lex* e, const Cell* a)
+Cell* builtin_set_difference( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 2, "set-difference");
     if (err) { return err; }
     err = check_arg_types(a, CELL_SET, "set-difference");
@@ -453,9 +439,8 @@ Cell* builtin_set_difference(const Lex* e, const Cell* a)
 
 /* (set-difference! set1 set2)
  * Returns set1 mutated to the difference of set1 and set2 (ie: set1 - set2). */
-Cell* builtin_set_difference_bang(const Lex* e, const Cell* a)
+Cell* builtin_set_difference_bang( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 2, "set-difference!");
     if (err) { return err; }
     err = check_arg_types(a, CELL_SET, "set-difference!");
@@ -476,9 +461,8 @@ Cell* builtin_set_difference_bang(const Lex* e, const Cell* a)
 
 /* (set-sym-difference set1 set2)
  * Returns the symmetric difference of set1 and set2 (ie: set1 Δ set2) as a newly allocated set object. */
-Cell* builtin_set_sym_difference(const Lex* e, const Cell* a)
+Cell* builtin_set_sym_difference( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 2, "set-sym-difference");
     if (err) { return err; }
     err = check_arg_types(a, CELL_SET, "set-sym-difference");
@@ -506,9 +490,8 @@ Cell* builtin_set_sym_difference(const Lex* e, const Cell* a)
 
 /* (set-sym-difference! set1 set2)
  * Returns set1 mutated to the symmetric difference of set1 and set2 (ie: set1 Δ set2). */
-Cell* builtin_set_sym_difference_bang(const Lex* e, const Cell* a)
+Cell* builtin_set_sym_difference_bang( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 2, "set-sym-difference!");
     if (err) { return err; }
     err = check_arg_types(a, CELL_SET, "set-sym-difference!");
@@ -588,9 +571,8 @@ Cell* builtin_set_foreach(const Lex* e, const Cell* a)
 
 /* (list->set list)
  * Returns a newly-allocated set which contains all the (non-duplicated) members of list. */
-Cell* builtin_list_to_set(const Lex* e, const Cell* a)
+Cell* builtin_list_to_set( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "list->set");
     if (err) { return err; }
     if (a->cell[0]->type != CELL_PAIR || a->cell[0]->count == -1) {
@@ -604,9 +586,8 @@ Cell* builtin_list_to_set(const Lex* e, const Cell* a)
 
 /* (set->list set)
  * Returns a newly-allocated list containing all the member objects of set. */
-Cell* builtin_set_to_list(const Lex* e, const Cell* a)
+Cell* builtin_set_to_list( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "set->list");
     if (err) { return err; }
     const Cell* set = a->cell[0];

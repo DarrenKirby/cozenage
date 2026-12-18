@@ -47,7 +47,6 @@
  * Returns the sum of its arguments. */
 Cell* builtin_add(const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a,
         CELL_INTEGER|CELL_REAL|CELL_RATIONAL|
         CELL_COMPLEX|CELL_BIGINT|CELL_BIGRAT, "+");
@@ -346,9 +345,8 @@ Cell* builtin_div(const Lex* e, const Cell* a)
 
 /* (abs x)
  * Returns the absolute value (magnitude) of its argument. */
-Cell* builtin_abs(const Lex* e, const Cell* a)
+Cell* builtin_abs( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a,
         CELL_INTEGER|CELL_REAL|CELL_RATIONAL|
         CELL_COMPLEX|CELL_BIGINT|CELL_BIGRAT,
@@ -395,9 +393,8 @@ Cell* builtin_abs(const Lex* e, const Cell* a)
 
 /* (expt z1 z2)
  * Returns its first arg calculated to the power of its second arg. */
-Cell* builtin_expt(const Lex* e, const Cell* a)
+Cell* builtin_expt( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a,
         CELL_INTEGER|CELL_REAL|CELL_RATIONAL|
         CELL_COMPLEX|CELL_BIGINT,
@@ -537,9 +534,8 @@ Cell* builtin_expt(const Lex* e, const Cell* a)
 /* (modulo n1 n2)
  * Returns the remainder of dividing the first argument
  * by the second, with the result having the same sign as the divisor.*/
-Cell* builtin_modulo(const Lex* e, const Cell* a)
+Cell* builtin_modulo( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a, CELL_INTEGER|CELL_BIGINT, "modulo");
     if (err) { return err; }
     err = CHECK_ARITY_EXACT(a, 2, "modulo");
@@ -560,9 +556,8 @@ Cell* builtin_modulo(const Lex* e, const Cell* a)
 /* (quotient n1 n2)
  * Returns the integer result of dividing
  * the first argument by the second, discarding any remainder.*/
-Cell* builtin_quotient(const Lex* e, const Cell* a)
+Cell* builtin_quotient( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a, CELL_INTEGER|CELL_BIGINT, "quotient");
     if (err) { return err; }
     err = CHECK_ARITY_EXACT(a, 2, "quotient");
@@ -583,9 +578,8 @@ Cell* builtin_quotient(const Lex* e, const Cell* a)
 /* (remainder n1 n2)
  * Returns the remainder of dividing the first argument
  * by the second, with the result having the same sign as the dividend.*/
-Cell* builtin_remainder(const Lex* e, const Cell* a)
+Cell* builtin_remainder( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a, CELL_INTEGER|CELL_BIGINT, "remainder");
     if (err) { return err; }
     err = CHECK_ARITY_EXACT(a, 2, "remainder");
@@ -607,7 +601,6 @@ Cell* builtin_remainder(const Lex* e, const Cell* a)
  * Return the largest value in numeric args. */
 Cell* builtin_max(const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a,
         CELL_INTEGER|CELL_RATIONAL|CELL_REAL|CELL_BIGINT,
         "max");
@@ -643,7 +636,6 @@ Cell* builtin_max(const Lex* e, const Cell* a)
  * Return the smallest value in numeric args */
 Cell* builtin_min(const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a,
         CELL_INTEGER|CELL_RATIONAL|CELL_REAL|CELL_BIGINT,
         "min");
@@ -676,9 +668,8 @@ Cell* builtin_min(const Lex* e, const Cell* a)
 
 /* (floor x )
 * The floor procedure returns the largest integer not larger than x. */
-Cell* builtin_floor(const Lex* e, const Cell* a)
+Cell* builtin_floor( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a,
         CELL_INTEGER|CELL_RATIONAL|CELL_REAL|CELL_BIGINT,
         "floor");
@@ -699,9 +690,8 @@ Cell* builtin_floor(const Lex* e, const Cell* a)
 
 /* (ceiling x)
  * The ceiling procedure returns the smallest integer not smaller than x. */
-Cell* builtin_ceiling(const Lex* e, const Cell* a)
+Cell* builtin_ceiling( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a,
         CELL_INTEGER|CELL_RATIONAL|CELL_REAL|CELL_BIGINT,
         "ceiling");
@@ -722,9 +712,8 @@ Cell* builtin_ceiling(const Lex* e, const Cell* a)
 
 /* (round x )
  * Returns the closest integer to x, rounding to even when x is halfway between two integers. */
-Cell* builtin_round(const Lex* e, const Cell* a)
+Cell* builtin_round( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a,
         CELL_INTEGER|CELL_RATIONAL|CELL_REAL|CELL_BIGINT,
         "round");
@@ -752,9 +741,8 @@ Cell* builtin_round(const Lex* e, const Cell* a)
 
 /* (truncate x)
  * Returns the integer closest to x whose absolute value is not larger than the absolute value of x. */
-Cell* builtin_truncate(const Lex* e, const Cell* a)
+Cell* builtin_truncate( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a,
         CELL_INTEGER|CELL_RATIONAL|CELL_REAL|CELL_BIGINT,
         "truncate");
@@ -776,9 +764,8 @@ Cell* builtin_truncate(const Lex* e, const Cell* a)
 /* (numerator q)
  * Return the numerator of q. The result is computed as if the argument
  * was represented as a fraction in the lowest terms. */
-Cell* builtin_numerator(const Lex* e, const Cell* a)
+Cell* builtin_numerator( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a,
         CELL_INTEGER|CELL_RATIONAL|CELL_BIGINT,
         "numerator");
@@ -797,9 +784,8 @@ Cell* builtin_numerator(const Lex* e, const Cell* a)
 /* (denominator q)
  * Return the denominator of q. The result is computed as if the argument
  * was represented as a fraction in the lowest terms. */
-Cell* builtin_denominator(const Lex* e, const Cell* a)
+Cell* builtin_denominator( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a,
         CELL_INTEGER|CELL_RATIONAL|CELL_BIGINT,
         "denominator");
@@ -821,9 +807,8 @@ Cell* builtin_denominator(const Lex* e, const Cell* a)
  * |p1| ≤ |p2|and |q1| ≤ |q2|. Thus, 3/5 is simpler than 4/7. Although not all rationals are comparable in this ordering
  * (consider 2/7 and 3/5), any interval contains a rational number that is simpler than every other rational number in
  * that interval(the simpler 2/5 lies between 2/7 and 3/5). Note that 0 = 0/1 is the simplest rational of all. */
-Cell* builtin_rationalize(const Lex* e, const Cell* a)
+Cell* builtin_rationalize( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a, CELL_INTEGER|CELL_RATIONAL|CELL_REAL, "rationalize");
     if (err) { return err; }
     err = CHECK_ARITY_EXACT(a, 2, "rationalize");
@@ -876,9 +861,8 @@ Cell* builtin_rationalize(const Lex* e, const Cell* a)
 
 /* (square z)
  * Return the square of z. This is equivalent to (* z z). */
-Cell* builtin_square(const Lex* e, const Cell* a)
+Cell* builtin_square( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a,
         CELL_INTEGER|CELL_RATIONAL|CELL_REAL|CELL_COMPLEX|CELL_BIGINT,
         "square");
@@ -900,9 +884,8 @@ Cell* builtin_square(const Lex* e, const Cell* a)
 /* (sqrt z)
  * Returns the principal square root of z. The result will have either a positive real part,
  * or a zero real part and a non-negative imaginary part. */
-Cell* builtin_sqrt(const Lex* e, const Cell* a)
+Cell* builtin_sqrt( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a, CELL_INTEGER|CELL_RATIONAL|CELL_REAL|CELL_COMPLEX, "sqrt");
     if (err) { return err; }
     err = CHECK_ARITY_EXACT(a, 1, "sqrt");
@@ -978,7 +961,6 @@ static unsigned long long integer_sqrt(const unsigned long long k)
  * Returns two values (in a list) s and r such that k = s² + r. */
 Cell* builtin_exact_integer_sqrt(const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a,
         CELL_INTEGER|CELL_BIGINT, "exact-integer-sqrt");
     if (err) { return err; }
@@ -1012,9 +994,8 @@ Cell* builtin_exact_integer_sqrt(const Lex* e, const Cell* a)
  * inexact complex arguments, the result is a complex number whose real and imaginary parts are the result of applying
  * exact to the real and imaginary parts of the argument, respectively. If an inexact argument has no reasonably close
  * exact equivalent, (in the sense of =), then a violation of an implementation restriction may be reported. */
-Cell* builtin_exact(const Lex* e, const Cell* a)
+Cell* builtin_exact( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a,
         CELL_INTEGER|CELL_RATIONAL|CELL_REAL|CELL_COMPLEX|CELL_BIGINT,
         "exact");
@@ -1041,9 +1022,8 @@ Cell* builtin_exact(const Lex* e, const Cell* a)
  * numbers, the result is a complex number whose real and imaginary parts are the result of applying inexact to the real
  * and imaginary parts of the argument, respectively. If an exact argument has no reasonably close inexact equivalent
  * (in the sense of =), then a violation of an implementation restriction may be reported. */
-Cell* builtin_inexact(const Lex* e, const Cell* a)
+Cell* builtin_inexact( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a,
         CELL_INTEGER|CELL_RATIONAL|CELL_REAL|CELL_COMPLEX|CELL_BIGINT,
         "inexact");
@@ -1069,9 +1049,8 @@ Cell* builtin_inexact(const Lex* e, const Cell* a)
 /* (infinite? z)
  * The infinite? procedure returns #t on the real numbers +inf.0 and -inf.0, and on complex numbers if their real or
  * imaginary parts or both are infinite. Otherwise, it returns #f. */
-Cell* builtin_infinite(const Lex* e, const Cell* a)
+Cell* builtin_infinite( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a,
         CELL_INTEGER|CELL_RATIONAL|CELL_REAL|CELL_COMPLEX|CELL_BIGINT,
         "infinite?");
@@ -1098,9 +1077,8 @@ Cell* builtin_infinite(const Lex* e, const Cell* a)
 /* (finite? z)
  * The finite? procedure returns #t on all real numbers except +inf.0, -inf.0, and +nan.0, and on complex numbers if
  * their real and imaginary parts are both finite. Otherwise, it returns #f. */
-Cell* builtin_finite(const Lex* e, const Cell* a)
+Cell* builtin_finite( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a,
         CELL_INTEGER|CELL_RATIONAL|CELL_REAL|CELL_COMPLEX|CELL_BIGINT,
         "finite?");
@@ -1127,9 +1105,8 @@ Cell* builtin_finite(const Lex* e, const Cell* a)
 /* (nan? z)
  * The nan? procedure returns #t on +nan.0, and on complex numbers if their real or imaginary parts or both are +nan.0.
  * Otherwise, it returns #f.*/
-Cell* builtin_nan(const Lex* e, const Cell* a)
+Cell* builtin_nan( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "nan?");
     if (err) { return err; }
     err = check_arg_types(a,
@@ -1169,9 +1146,8 @@ static long long gcd_helper(long long x, long long y)
 
 /* (gcd n1 ... )
  * Return the greatest common divisor of the arguments. The result is always non-negative. */
-Cell* builtin_gcd(const Lex* e, const Cell* a)
+Cell* builtin_gcd( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a, CELL_INTEGER|CELL_BIGINT, "gcd");
     if (err) { return err; }
 
@@ -1211,9 +1187,8 @@ Cell* builtin_gcd(const Lex* e, const Cell* a)
 
 /* (lcm x1 ... )
  * Return the least common multiple of the arguments. The result is always non-negative. */
-Cell* builtin_lcm(const Lex* e, const Cell* a)
+Cell* builtin_lcm( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a, CELL_INTEGER|CELL_BIGINT, "lcm");
     if (err) { return err; }
 

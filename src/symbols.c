@@ -173,9 +173,8 @@ void init_special_forms() {
  * ------------------------------------------------------*/
 
 /* (symbol=? sym1 sym2 ...) */
-Cell* builtin_symbol_equal_pred(const Lex* e, const Cell* a)
+Cell* builtin_symbol_equal_pred( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = check_arg_types(a, CELL_SYMBOL, "symbol=?");
     if (err) { return err; }
 
@@ -200,9 +199,8 @@ Cell* builtin_symbol_equal_pred(const Lex* e, const Cell* a)
 /* (string->symbol string)
  * Returns the symbol whose name is string. This procedure can create symbols with names containing special characters
  * that would require escaping when written, but does not interpret escapes in its input. */
-Cell* builtin_string_to_symbol(const Lex* e, const Cell* a)
+Cell* builtin_string_to_symbol( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "string->symbol");
     if (err) { return err; }
     if (a->cell[0]->type != CELL_STRING) {
@@ -217,9 +215,8 @@ Cell* builtin_string_to_symbol(const Lex* e, const Cell* a)
 /* (symbol->string symbol)
  * Returns the name of symbol as a string, but without adding escapes. It is an error to apply mutation procedures like
  * string-set! to strings returned by this procedure. */
-Cell* builtin_symbol_to_string(const Lex* e, const Cell* a)
+Cell* builtin_symbol_to_string( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "symbol->string");
     if (err) { return err; }
     if (a->cell[0]->type != CELL_SYMBOL) {
@@ -233,9 +230,8 @@ Cell* builtin_symbol_to_string(const Lex* e, const Cell* a)
 
 /* (features)
  * Returns a list of the feature identifiers which cond-expand treats as true. It is an error to modify this list. */
-Cell* builtin_features(const Lex* e, const Cell* a)
+Cell* builtin_features( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 0, "features");
     if (err) { return err; }
 

@@ -476,7 +476,6 @@ Cell* make_sexpr_len4(const Cell* a, const Cell* b, const Cell* c, const Cell* d
 /* Convert a CELL_SEXPR to a CELL_PAIR linked-list. */
 Cell* make_list_from_sexpr(Cell* c)
 {
-
     /* Direct-return all the atomic types, and if it's already a list. */
     if (c->type & (CELL_INTEGER|CELL_REAL|CELL_RATIONAL|CELL_COMPLEX|CELL_PAIR|
                       CELL_BOOLEAN|CELL_CHAR|CELL_STRING|CELL_NIL|CELL_EOF|

@@ -110,9 +110,8 @@ static int32_t list_len(const Cell* list)
 /* (cons obj1 obj2)
  * Returns a newly allocated pair whose car is obj1 and whose cdr is obj2. The pair is guaranteed
  * to be different (in the sense of eqv?) from every existing object. */
-Cell* builtin_cons(const Lex* e, const Cell* a)
+Cell* builtin_cons( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 2, "cons");
     if (err) { return err; }
     return make_cell_pair(a->cell[0], a->cell[1]);
@@ -121,9 +120,8 @@ Cell* builtin_cons(const Lex* e, const Cell* a)
 
 /* (car pair)
  * Returns the contents of the car field of pair. */
-Cell* builtin_car(const Lex* e, const Cell* a)
+Cell* builtin_car( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "car");
     if (err) { return err; }
     return car__(a->cell[0]);
@@ -132,9 +130,8 @@ Cell* builtin_car(const Lex* e, const Cell* a)
 
 /* (cdr pair)
  * Returns the contents of the cdr field of pair. */
-Cell* builtin_cdr(const Lex* e, const Cell* a)
+Cell* builtin_cdr( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "cdr");
     if (err) { return err; }
     return cdr__(a->cell[0]);
@@ -147,36 +144,32 @@ Cell* builtin_cdr(const Lex* e, const Cell* a)
  *    (define (cdar x) (cdr (car x)))
  *    (define (cddr x) (cdr (cdr x)))
  *    */
-Cell* builtin_caar(const Lex* e, const Cell* a)
+Cell* builtin_caar( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "caar");
     if (err) { return err; }
     return car__(car__(a->cell[0]));
 }
 
 
-Cell* builtin_cadr(const Lex* e, const Cell* a)
+Cell* builtin_cadr( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "cadr");
     if (err) { return err; }
     return car__(cdr__(a->cell[0]));
 }
 
 
-Cell* builtin_cdar(const Lex* e, const Cell* a)
+Cell* builtin_cdar( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "cdar");
     if (err) { return err; }
     return cdr__(car__(a->cell[0]));
 }
 
 
-Cell* builtin_cddr(const Lex* e, const Cell* a)
+Cell* builtin_cddr( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "cddr");
     if (err) { return err; }
     return cdr__(cdr__(a->cell[0]));
@@ -185,9 +178,8 @@ Cell* builtin_cddr(const Lex* e, const Cell* a)
 
 /* (list obj ... )
  * Returns a newly allocated list of its arguments. */
-Cell* builtin_list(const Lex* e, const Cell* a)
+Cell* builtin_list( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* result = make_list_from_sexpr((Cell*)a);
     result->len = a->count;
     return result;
@@ -196,9 +188,8 @@ Cell* builtin_list(const Lex* e, const Cell* a)
 
 /* (set-car! pair obj)
  * Stores obj in the car field of pair. */
-Cell* builtin_set_car(const Lex* e, const Cell* a)
+Cell* builtin_set_car( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 2, "set-car!");
     if (err) { return err; }
     if (a->cell[0]->type != CELL_PAIR) {
@@ -213,9 +204,8 @@ Cell* builtin_set_car(const Lex* e, const Cell* a)
 
 /* (set-cdr! pair obj)
  * Stores obj in the cdr field of pair. */
-Cell* builtin_set_cdr(const Lex* e, const Cell* a)
+Cell* builtin_set_cdr( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 2, "set-cdr!");
     if (err) { return err; }
 
@@ -239,9 +229,8 @@ Cell* builtin_set_cdr(const Lex* e, const Cell* a)
 
 /* (length list)
  * Returns the length of list. */
-Cell* builtin_list_length(const Lex* e, const Cell* a)
+Cell* builtin_list_length( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "length");
     if (err) { return err; }
 
@@ -272,9 +261,8 @@ Cell* builtin_list_length(const Lex* e, const Cell* a)
 
 /* (list-ref list k)
  * Returns the kth element of list. (This is the same as the car of (list-tail list k).) */
-Cell* builtin_list_ref(const Lex* e, const Cell* a)
+Cell* builtin_list_ref( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 2, "list-ref");
     if (err) { return err; }
 
@@ -330,9 +318,8 @@ Cell* builtin_list_ref(const Lex* e, const Cell* a)
  * empty list is returned. If there is exactly one argument, it is returned. Otherwise, the resulting
  * list is always newly allocated, except that it shares structure with the last argument. An
  * improper list results if the last argument is not a proper list. */
-Cell* builtin_list_append(const Lex* e, const Cell* a)
+Cell* builtin_list_append( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     /* Base case: (append) -> '(). */
     if (a->count == 0) {
         return make_cell_nil();
@@ -425,9 +412,8 @@ Cell* builtin_list_append(const Lex* e, const Cell* a)
 
 /* (reverse list)
  * Returns a newly allocated list consisting of the elements of list in reverse order. */
-Cell* builtin_list_reverse(const Lex* e, const Cell* a)
+Cell* builtin_list_reverse( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "list-reverse");
     if (err) { return err; }
     err = check_arg_types(a, CELL_PAIR|CELL_NIL, "reverse");
@@ -464,9 +450,8 @@ Cell* builtin_list_reverse(const Lex* e, const Cell* a)
 
 /* (list-tail list k)
  * Returns the sublist of list obtained by omitting the first k elements */
-Cell* builtin_list_tail(const Lex* e, const Cell* a)
+Cell* builtin_list_tail( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 2, "list-tail");
     if (err) { return err; }
 
@@ -509,9 +494,8 @@ Cell* builtin_list_tail(const Lex* e, const Cell* a)
  * (make-list k fill)
  * Returns a newly allocated list of k elements. If a second argument is given, then each element is
  * initialized to fill. Otherwise, the initial contents of each element is set to 0. */
-Cell* builtin_make_list(const Lex* e, const Cell* a)
+Cell* builtin_make_list( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_RANGE(a, 1, 2, "make-list");
     if (err) { return err; }
     if (a->cell[0]->type != CELL_INTEGER || a->cell[0]->integer_v < 1) {
@@ -540,9 +524,8 @@ Cell* builtin_make_list(const Lex* e, const Cell* a)
 
 /* (list-set! list k obj)
  * The list-set! procedure stores obj in element k of list. */
-Cell* builtin_list_set(const Lex* e, const Cell* a)
+Cell* builtin_list_set( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 3, "list-set!");
     if (err) { return err; }
     if (a->cell[0]->type != CELL_PAIR) {
@@ -578,9 +561,8 @@ Cell* builtin_list_set(const Lex* e, const Cell* a)
  * Return the first sublist of list whose car is obj, where the sublists of list are the non-empty
  * lists returned by (list-tail list k) for k less than the length of list. If obj does not occur in
  * list, then #f (not the empty list) is returned. Uses eq? to compare obj with the elements of list. */
-Cell* builtin_memq(const Lex* e, const Cell* a)
+Cell* builtin_memq( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 2, "memq");
     if (err) { return err; }
 
@@ -670,9 +652,8 @@ Cell* builtin_member(const Lex* e, const Cell* a)
 /* (assq obj alist )
  * Find the first pair in alist whose car field is obj, and returns that pair. If no pair in alist has obj as its car,
  * then #f is returned. Uses eq? for the comparison. */
-Cell* builtin_assq(const Lex* e, const Cell* a)
+Cell* builtin_assq( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 2, "assq");
     if (err) { return err; }
     if (a->cell[1]->type != CELL_PAIR) {
@@ -704,7 +685,6 @@ Cell* builtin_assq(const Lex* e, const Cell* a)
  * then #f is returned. Uses eqv? for the comparison. */
 Cell* builtin_assv(const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 2, "assv");
     if (err) { return err; }
     if (a->cell[1]->type != CELL_PAIR) {
@@ -737,7 +717,6 @@ Cell* builtin_assv(const Lex* e, const Cell* a)
  * then #f is returned. Uses equal? for the comparison, unless an optional procedure is passed as the third arg. */
 Cell* builtin_assoc(const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_RANGE(a, 2, 3, "assoc");
     if (err) { return err; }
     if (a->cell[1]->type != CELL_PAIR) {
@@ -785,9 +764,8 @@ Cell* builtin_assoc(const Lex* e, const Cell* a)
 * copied; the cars of the result are the same (in the sense of eqv?) as the cars of list. If obj is
 * an improper list, so is the result, and the final cdr's are the same in the sense of eqv?. An obj
 * which is not a list is returned unchanged. It is an error if obj is a circular list. */
-Cell* builtin_list_copy(const Lex* e, const Cell* a)
+Cell* builtin_list_copy( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "list-copy");
     if (err) { return err; }
     /* Non-pairs get returned unaltered. */
@@ -826,7 +804,6 @@ Cell* builtin_list_copy(const Lex* e, const Cell* a)
 
 Cell* builtin_filter(const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 2, "filter");
     if (err) { return err; }
     if (a->cell[0]->type != CELL_PROC) {
@@ -875,7 +852,6 @@ Cell* builtin_filter(const Lex* e, const Cell* a)
 
 Cell* builtin_foldl(const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_MIN(a, 3, "foldl");
     if (err) { return err; }
     if (a->cell[0]->type != CELL_PROC) {
@@ -940,7 +916,6 @@ Cell* builtin_foldl(const Lex* e, const Cell* a)
 
 Cell* builtin_foldr(const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_MIN(a, 3, "foldr");
     if (err) { return err; }
     if (a->cell[0]->type != CELL_PROC) {
@@ -1008,7 +983,6 @@ Cell* builtin_foldr(const Lex* e, const Cell* a)
  * Returns a list of lists where each sublist contains the ith element of each list arg. */
 Cell* builtin_zip(const Lex* e, const Cell* a)
 {
-    (void)e;
     /* no args case. */
     if (a->count == 0) {
         return Nil_Obj;
@@ -1056,7 +1030,6 @@ Cell* builtin_zip(const Lex* e, const Cell* a)
  * Returns the count of objects in list for which pred returns true. */
 Cell* builtin_count(const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 2, "count");
     if (err) { return err; }
     if (a->cell[0]->type != CELL_PROC) {
@@ -1109,7 +1082,6 @@ Cell* builtin_count(const Lex* e, const Cell* a)
  * Uses equal? for the comparison. */
 Cell* builtin_count_equal(const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 2, "count-equal");
     if (err) { return err; }
     if (a->cell[1]->type != CELL_PAIR || a->cell[1]->len == -1) {

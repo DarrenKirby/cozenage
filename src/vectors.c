@@ -32,9 +32,8 @@
 /* (vector obj ...)
 * Returns a newly allocated vector whose elements contain the given arguments.
 * It is analogous to list. */
-Cell* builtin_vector(const Lex* e, const Cell* a)
+Cell* builtin_vector( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     if (a->count == 0) {
         return make_cell_vector();
     }
@@ -49,9 +48,8 @@ Cell* builtin_vector(const Lex* e, const Cell* a)
 
 /* (vector-length vector )
 * Returns the number of elements in vector as an exact integer. */
-Cell* builtin_vector_length(const Lex* e, const Cell* a)
+Cell* builtin_vector_length( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "vector-length");
     if (err) { return err; }
     err = check_arg_types(a, CELL_VECTOR, "vector-length");
@@ -63,9 +61,8 @@ Cell* builtin_vector_length(const Lex* e, const Cell* a)
 
 /* (vector-ref vector k)
  * The vector-ref procedure returns the object and index k in vector */
-Cell* builtin_vector_ref(const Lex* e, const Cell* a)
+Cell* builtin_vector_ref( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 2, "vector-ref");
     if (err) { return err; }
     if (a->cell[0]->type != CELL_VECTOR) {
@@ -93,9 +90,8 @@ Cell* builtin_vector_ref(const Lex* e, const Cell* a)
  * (make-vector k fill)
  * Returns a newly allocated vector of k elements. If a second argument is given, then each element
  * is initialized to fill. Otherwise, the initial contents of each element is unspecified. */
-Cell* builtin_make_vector(const Lex* e, const Cell* a)
+Cell* builtin_make_vector( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_RANGE(a, 1, 2, "make-vector");
     if (err) { return err; }
     if (a->cell[0]->type != CELL_INTEGER) {
@@ -130,9 +126,8 @@ Cell* builtin_make_vector(const Lex* e, const Cell* a)
 /* (list->vector list)
  * The list->vector procedure returns a newly created vector initialized to the elements of the list
  * 'list'. Order is preserved. */
-Cell* builtin_list_to_vector(const Lex* e, const Cell* a)
+Cell* builtin_list_to_vector( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "list->vector");
     if (err) { return err; }
     /* '() -> #() */
@@ -165,9 +160,8 @@ Cell* builtin_list_to_vector(const Lex* e, const Cell* a)
  * (vector->list vector start end)
  * The vector->list procedure returns a newly allocated list of the objects contained in the
  * elements of vector between start and end. Order is preserved. */
-Cell* builtin_vector_to_list(const Lex* e, const Cell* a)
+Cell* builtin_vector_to_list( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_RANGE(a, 1, 3, "vector->list");
     if (err) { return err; }
     if (a->cell[0]->type != CELL_VECTOR) {
@@ -227,9 +221,8 @@ Cell* builtin_vector_to_list(const Lex* e, const Cell* a)
  * (vector-copy vector start end)
  * Returns a newly allocated copy of the elements of the given vector between start and end. The
  * elements of the new vector are the same (in the sense of eqv?) as the elements of the old. */
-Cell* builtin_vector_copy(const Lex* e, const Cell* a)
+Cell* builtin_vector_copy( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_RANGE(a, 1, 3, "vector-copy");
     if (err) { return err; }
     if (a->cell[0]->type != CELL_VECTOR) {
@@ -270,9 +263,8 @@ Cell* builtin_vector_copy(const Lex* e, const Cell* a)
  * (vector->string vector start end)
  * The vector->string procedure returns a newly allocated string of the objects contained in the
  * elements of vector between start and end. Order is preserved. */
-Cell* builtin_vector_to_string(const Lex* e, const Cell* a)
+Cell* builtin_vector_to_string( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_RANGE(a, 1, 3, "vector->string");
     if (err) { return err; }
     if (a->cell[0]->type != CELL_VECTOR) {
@@ -322,9 +314,8 @@ Cell* builtin_vector_to_string(const Lex* e, const Cell* a)
  * It is an error if any element of vector between start and end is not a character. The
  * string->vector procedure returns a newly created vector initialized to the elements of the string
  * 'string' between start and end. Order is preserved. */
-Cell* builtin_string_to_vector(const Lex* e, const Cell* a)
+Cell* builtin_string_to_vector( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_RANGE(a, 1, 3, "string->vector");
     if (err) { return err; }
     if (a->cell[0]->type != CELL_STRING) {
@@ -386,9 +377,8 @@ Cell* builtin_string_to_vector(const Lex* e, const Cell* a)
 /* (vector-set! vector k obj)
  * It is an error if k is not a valid index of vector. This procedure stores obj in the kth position
  * of vector */
-Cell* builtin_vector_set_bang(const Lex* e, const Cell* a)
+Cell* builtin_vector_set_bang( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 3, "vector-set!");
     if (err) { return err; }
     if (a->cell[0]->type != CELL_VECTOR) {
@@ -420,9 +410,8 @@ Cell* builtin_vector_set_bang(const Lex* e, const Cell* a)
 /* (vector-append vector ... )
  * Returns a newly allocated vector whose elements are the concatenation of the elements of the
  * given vectors. */
-Cell* builtin_vector_append(const Lex* e, const Cell* a)
+Cell* builtin_vector_append( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     /* No args returns an empty vector, not an error. */
     if (a->count == 0) {
         return make_cell_vector();
@@ -456,9 +445,8 @@ Cell* builtin_vector_append(const Lex* e, const Cell* a)
  * Copies the elements of vector 'from' between start and end to vector 'to' , starting at 'at' . The order in which
  * elements are copied is unspecified, except that if the source and destination overlap, copying takes place as if the
  * source is first copied into a temporary vector and then into the destination. */
-Cell* builtin_vector_copy_bang(const Lex* e, const Cell* a)
+Cell* builtin_vector_copy_bang( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_RANGE(a, 3, 5, "vector-copy!");
     if (err) { return err; }
 
@@ -541,9 +529,8 @@ Cell* builtin_vector_copy_bang(const Lex* e, const Cell* a)
  * (vector-fill! vector fill start)
  * (vector-fill! vector fill start end)
  * The vector-fill! procedure stores fill in the elements of vector between start and end. */
-Cell* builtin_vector_fill_bang(const Lex* e, const Cell* a)
+Cell* builtin_vector_fill_bang( [[maybe_unused]] const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_RANGE(a, 2, 4, "vector-fill!");
     if (err) { return err; }
 

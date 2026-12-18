@@ -41,8 +41,8 @@
 
 /* (current-input-port)
  * Returns the current input port (stdin by default). */
-Cell* builtin_current_input_port( [[ maybe_unused ]] const Lex* e,
-                                  [[ maybe_unused ]] const Cell* a)
+Cell* builtin_current_input_port( [[maybe_unused]] const Lex* e,
+                                  [[maybe_unused]] const Cell* a)
 {
     return default_input_port;
 }
@@ -50,8 +50,8 @@ Cell* builtin_current_input_port( [[ maybe_unused ]] const Lex* e,
 
 /* (current-output-port)
  * Returns the current output port (stdout by default). */
-Cell* builtin_current_output_port( [[ maybe_unused ]] const Lex* e,
-                                   [[ maybe_unused ]] const Cell* a)
+Cell* builtin_current_output_port( [[maybe_unused]] const Lex* e,
+                                   [[maybe_unused]] const Cell* a)
 {
     return default_output_port;
 }
@@ -59,8 +59,8 @@ Cell* builtin_current_output_port( [[ maybe_unused ]] const Lex* e,
 
 /* (current-error-port)
  * Returns the current error port (stderr by default). */
-Cell* builtin_current_error_port( [[ maybe_unused ]] const Lex* e,
-                                  [[ maybe_unused ]] const Cell* a)
+Cell* builtin_current_error_port( [[maybe_unused]] const Lex* e,
+                                  [[maybe_unused]] const Cell* a)
 {
     return default_error_port;
 }
@@ -68,7 +68,7 @@ Cell* builtin_current_error_port( [[ maybe_unused ]] const Lex* e,
 
 /* (input-port? port)
  * Returns #t if the port argument is an input port, else #f. */
-Cell* builtin_input_port_pred( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_input_port_pred( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_EXACT(a, 1, "input-port?");
     if (err) { return err; }
@@ -81,7 +81,7 @@ Cell* builtin_input_port_pred( [[ maybe_unused ]] const Lex* e, const Cell* a)
 
 /* (output-port? port)
  * Returns #t if the port argument is an output port, else #f. */
-Cell* builtin_output_port_pred( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_output_port_pred( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_EXACT(a, 1, "output-port?");
     if (err) { return err; }
@@ -94,7 +94,7 @@ Cell* builtin_output_port_pred( [[ maybe_unused ]] const Lex* e, const Cell* a)
 
 /* (textual-port? port)
  * Returns #t if the port argument is a textual port, else #f. */
-Cell* builtin_text_port_pred( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_text_port_pred( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_EXACT(a, 1, "text-port?");
     if (err) { return err; }
@@ -108,7 +108,7 @@ Cell* builtin_text_port_pred( [[ maybe_unused ]] const Lex* e, const Cell* a)
 
 /* (binary-port? port)
  * Returns #t if the port argument is a binary port, else #f. */
-Cell* builtin_binary_port_pred( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_binary_port_pred( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_EXACT(a, 1, "binary-port?");
     if (err) { return err; }
@@ -122,7 +122,7 @@ Cell* builtin_binary_port_pred( [[ maybe_unused ]] const Lex* e, const Cell* a)
 
 /* (input-port-open? port)
  * Returns #t if the port argument is an open input port, else #f. */
-Cell* builtin_input_port_open( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_input_port_open( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_EXACT(a, 1, "input-port-open?");
     if (err) { return err; }
@@ -137,7 +137,7 @@ Cell* builtin_input_port_open( [[ maybe_unused ]] const Lex* e, const Cell* a)
 
 /* (output-port-open? port)
  * Returns #t if the port argument is an open output port, else #f. */
-Cell* builtin_output_port_open( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_output_port_open( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_EXACT(a, 1, "output-port-open?");
     if (err) { return err; }
@@ -153,7 +153,7 @@ Cell* builtin_output_port_open( [[ maybe_unused ]] const Lex* e, const Cell* a)
 /* (close-port port)
  * Closes the resource associated with 'port', rendering the port incapable of delivering or accepting data. This
  * procedure has no effect if the port is already closed. */
-Cell* builtin_close_port( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_close_port( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_EXACT(a, 1, "close-port");
     if (err) { return err; }
@@ -184,7 +184,7 @@ Cell* builtin_close_port( [[ maybe_unused ]] const Lex* e, const Cell* a)
  * procedure, an end of line consists of either a linefeed character, a carriage return character, or a sequence of a
  * carriage return character followed by a linefeed character. Implementations may also recognize other end of line
  * characters or sequences. */
-Cell* builtin_read_line( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_read_line( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_RANGE(a, 0, 1, "read-line");
     if (err) { return err; }
@@ -336,7 +336,7 @@ Cell* builtin_read(const Lex* e, const Cell* a) {
  * Reads the next k characters, or as many as are available before the end of file, from the textual input port into a
  * newly allocated string in left-to-right order and returns the string. If no characters are available before the end
  * of file, an end-of-file object is returned. */
-Cell* builtin_read_string( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_read_string( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_RANGE(a, 1, 2, "read-string");
     if (err) { return err; }
@@ -385,7 +385,7 @@ Cell* builtin_read_string( [[ maybe_unused ]] const Lex* e, const Cell* a)
  * (read-char port)
  * Returns the next character available from the textual input port, updating the port to point to the following
  * character. If no more characters are available, an end-of-file object is returned. */
-Cell* builtin_read_char( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_read_char( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_RANGE(a, 0, 1, "read-char");
     if (err) { return err; }
@@ -427,7 +427,7 @@ Cell* builtin_read_char( [[ maybe_unused ]] const Lex* e, const Cell* a)
  * (read-u8 port)
  * Returns the next byte available from the binary input port, updating the port to point to the following byte. If no
  * more bytes are available, an end-of-file object is returned. */
-Cell* builtin_read_u8( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_read_u8( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_RANGE(a, 0, 1, "read-u8");
     if (err) { return err; }
@@ -466,7 +466,7 @@ Cell* builtin_read_u8( [[ maybe_unused ]] const Lex* e, const Cell* a)
  * Reads the next k bytes, or as many as are available before the end of file, from the binary input port into a newly
  * allocated bytevector in left-to-right order and returns the bytevector. If no bytes are available before the end of
  * file, an end-of-file object is returned. */
-Cell* builtin_read_bytevector( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_read_bytevector( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_RANGE(a, 1, 2, "read-bytevector");
     if (err) { return err; }
@@ -532,7 +532,7 @@ Cell* builtin_read_bytevector( [[ maybe_unused ]] const Lex* e, const Cell* a)
  * bytevector in left-to-right order beginning at the start position. If end is not supplied, reads until the end of
  * bytevector has been reached. If start is not supplied, reads beginning at position 0. Returns the number of bytes
  * read. If no bytes are available, an end-of-file object is returned. */
-Cell* builtin_read_bytevector_bang( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_read_bytevector_bang( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_RANGE(a, 1, 4, "read-bytevector!");
     if (err) { return err; }
@@ -647,7 +647,7 @@ Cell* builtin_read_bytevector_bang( [[ maybe_unused ]] const Lex* e, const Cell*
  * (peek-char port)
  * Returns the next character available from the textual input port, but without updating the port to point to the
  * following character. If no more characters are available, an end-of-file object is returned. */
-Cell* builtin_peek_char( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_peek_char( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_RANGE(a, 0, 1, "peek-char");
     if (err) { return err; }
@@ -707,7 +707,7 @@ error:
  * (peek-u8 port )
  * Returns the next byte available from the binary input port, but without updating the port to point to the following
  * byte. If no more bytes are available, an end-of-file object is returned. */
-Cell* builtin_peek_u8( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_peek_u8( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_RANGE(a, 0, 1, "peek-u8");
     if (err) { return err; }
@@ -944,7 +944,7 @@ Cell* builtin_write_u8(const Lex* e, const Cell* a)
  * (write-bytevector bytevector port start)
  * (write-bytevector bytevector port start end)
  * Writes the bytes of bytevector from start to end in left-to-right order to the binary output port. */
-Cell* builtin_write_bytevector( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_write_bytevector( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_RANGE(a, 1, 4, "write-bytevector");
     if (err) { return err; }
@@ -1070,7 +1070,7 @@ Cell* builtin_newline(const Lex* e, const Cell* a)
 
 /* (eof-object)
  * Returns an end-of-file object, not necessarily unique. */
-Cell* builtin_eof( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_eof( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_EXACT(a, 0, "eof-object");
     if (err) { return err; }
@@ -1080,7 +1080,7 @@ Cell* builtin_eof( [[ maybe_unused ]] const Lex* e, const Cell* a)
 
 /* (read-error? obj)
  * Error type predicate. Returns #t if obj is an object raised by the read procedure. */
-Cell* builtin_read_error( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_read_error( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_EXACT(a, 1, "read-error?");
     if (err) { return err; }
@@ -1100,7 +1100,7 @@ Cell* builtin_read_error( [[ maybe_unused ]] const Lex* e, const Cell* a)
 
 /* (file-error? obj)
  * Error type predicate. Returns #t if obj is an object raised because of a file open/close error. */
-Cell* builtin_file_error( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_file_error( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_EXACT(a, 1, "file-error?");
     if (err) { return err; }
@@ -1216,7 +1216,7 @@ static int is_stream_ready(FILE *fp)
  * Returns #t if a character is ready on the textual input port and returns #f otherwise. If char-ready returns #t then
  * the next read-char operation on the given port is guaranteed not to hang. If the port is at end of file then
  * char-ready? returns #t. */
-Cell* builtin_char_ready( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_char_ready( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_RANGE(a, 0, 1, "char-ready?");
     if (err) { return err; }
@@ -1264,7 +1264,7 @@ Cell* builtin_char_ready( [[ maybe_unused ]] const Lex* e, const Cell* a)
  * Returns #t if a byte is ready on the binary input port and returns #f otherwise. If u8-ready? returns #t then the
  * next read-u8 operation on the given port is guaranteed not to hang. If the port is at end of file then u8-ready?
  * returns #t. */
-Cell* builtin_u8_ready( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_u8_ready( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_RANGE(a, 0, 1, "u8-ready?");
     if (err) { return err; }
@@ -1489,7 +1489,7 @@ Cell* builtin_writeln(const Lex* e, const Cell* a)
 /* (open-input-file string)
  * Takes a string for an existing file and returns an input port that is capable of delivering text data from the file.
  * If the file does not exist or cannot be opened, an error that satisfies file-error? is signalled. */
-Cell* builtin_open_input_file( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_open_input_file( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = check_arg_types(a, CELL_STRING, "open-input-file");
     if (err) { return err; }
@@ -1520,7 +1520,7 @@ Cell* builtin_open_input_file( [[ maybe_unused ]] const Lex* e, const Cell* a)
 /* (open-bin-input-file string)
  * Takes a string for an existing file and returns an input port that is capable of delivering binary data from the file. If
  * the file does not exist or cannot be opened, an error that satisfies file-error? is signalled. */
-Cell* builtin_open_bin_input_file( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_open_bin_input_file( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = check_arg_types(a, CELL_STRING, "open-bin-input-file");
     if (err) { return err; }
@@ -1552,7 +1552,7 @@ Cell* builtin_open_bin_input_file( [[ maybe_unused ]] const Lex* e, const Cell* 
  * Takes a string naming an output file to be opened and returns an output port that is capable of writing data to the
  * file by that name. If a file with the given name does not exist, it will be created. If the file already exists, the
  * file will be appended to. If the file cannot be opened, an error that satisfies file-error? is signalled. */
-Cell* builtin_open_output_file( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_open_output_file( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = check_arg_types(a, CELL_STRING,"open-output-file");
     if (err) { return err; }
@@ -1588,7 +1588,7 @@ Cell* builtin_open_output_file( [[ maybe_unused ]] const Lex* e, const Cell* a)
  * Takes a string naming an output file to be opened and returns an output port that is capable of writing binary data to the
  * file by that name. If a file with the given name does not exist, it will be created. If the file already exists, the
  * file will be appended to. If the file cannot be opened, an error that satisfies file-error? is signalled. */
-Cell* builtin_open_bin_output_file( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_open_bin_output_file( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = check_arg_types(a, CELL_STRING,"open-bin-output-file");
     if (err) { return err; }
@@ -1625,7 +1625,7 @@ Cell* builtin_open_bin_output_file( [[ maybe_unused ]] const Lex* e, const Cell*
  * file by that name. If a file with the given name does not exist, it will be created. If the file does exist, it will
  * be truncated to length 0, and overwritten.  If the file cannot be opened, an error that satisfies file-error? is
  * signalled. */
-Cell* builtin_open_and_trunc_output_file( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_open_and_trunc_output_file( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = check_arg_types(a, CELL_STRING,"open-and-trunc-output-file");
     if (err) { return err; }
@@ -1662,7 +1662,7 @@ Cell* builtin_open_and_trunc_output_file( [[ maybe_unused ]] const Lex* e, const
  * file by that name. If a file with the given name does not exist, it will be created. If the file does exist, it will
  * be truncated to length 0, and overwritten.  If the file cannot be opened, an error that satisfies file-error? is
  * signalled. */
-Cell* builtin_open_and_trunc_bin_output_file( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_open_and_trunc_bin_output_file( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = check_arg_types(a, CELL_STRING,"open-and-trunc-bin-output-file");
     if (err) { return err; }
@@ -1696,7 +1696,7 @@ Cell* builtin_open_and_trunc_bin_output_file( [[ maybe_unused ]] const Lex* e, c
 
 /* (open-output-string)
  * Returns a textual output port that will accumulate characters for retrieval by get-output-string. */
-Cell* builtin_open_output_string( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_open_output_string( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_EXACT(a, 0, "open-output-string");
     if (err) { return err; }
@@ -1708,7 +1708,7 @@ Cell* builtin_open_output_string( [[ maybe_unused ]] const Lex* e, const Cell* a
 /* (open-input-string string)
  * Takes a string and returns a textual input port that delivers characters from the string. If the string is modified,
  * the effect is unspecified. */
-Cell* builtin_open_input_string( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_open_input_string( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_EXACT(a, 1, "open-input-string");
     if (err) { return err; }
@@ -1739,7 +1739,7 @@ Cell* builtin_open_input_string( [[ maybe_unused ]] const Lex* e, const Cell* a)
  * It is an error if port was not created with open-output-string. Returns a string consisting of the characters that
  * have been output to the port so far in the order they were output. If the result string is modified, the effect is
  * unspecified. */
-Cell* builtin_get_output_string( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_get_output_string( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_EXACT(a, 1, "get-output-string");
     if (err) { return err; }
@@ -1760,7 +1760,7 @@ Cell* builtin_get_output_string( [[ maybe_unused ]] const Lex* e, const Cell* a)
 
 /* (open-output-bytevector)
  * Returns a binary output port that will accumulate characters for retrieval by get-output-bytevector. */
-Cell* builtin_open_output_bytevector( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_open_output_bytevector( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_EXACT(a, 0, "open-output-bytevector");
     if (err) { return err; }
@@ -1769,7 +1769,7 @@ Cell* builtin_open_output_bytevector( [[ maybe_unused ]] const Lex* e, const Cel
 }
 
 
-Cell* builtin_open_input_bytevector( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_open_input_bytevector( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_EXACT(a, 1, "open-input-bytevector");
     if (err) { return err; }
@@ -1796,7 +1796,7 @@ Cell* builtin_open_input_bytevector( [[ maybe_unused ]] const Lex* e, const Cell
 }
 
 
-Cell* builtin_get_output_bytevector( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_get_output_bytevector( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_EXACT(a, 1, "get-output-bytevector");
     if (err) { return err; }
@@ -1824,7 +1824,7 @@ Cell* builtin_get_output_bytevector( [[ maybe_unused ]] const Lex* e, const Cell
  * It is an error if proc does not accept one argument. The call-with-port procedure calls proc with port as an
  * argument. When the proc returns (even on error), then the port is closed automatically and the values yielded
  * by the proc are returned. */
-Cell* builtin_call_with_port( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_call_with_port( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_EXACT(a, 2, "call-with-port");
     if (err) { return err; }

@@ -39,7 +39,7 @@
  * between #xE000 and #x10FFFF which is equal to the Unicode scalar value of that character. Given
  * a non-Unicode character, it returns an exact integer greater than #x10FFFF. This is true
  * independent of whether the implementation uses the Unicode representation internally. */
-Cell* builtin_char_to_int( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_char_to_int( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "char->integer");
@@ -54,7 +54,7 @@ Cell* builtin_char_to_int( [[ maybe_unused ]] const Lex* e, const Cell* a)
 /* (integer->char n)
  * Given an exact integer that is the value returned by a character when char->integer is applied
  * to it, integer->char returns that character. */
-Cell* builtin_int_to_char( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_int_to_char( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_EXACT(a, 1, "integer->char");
     if (err) { return err; }
@@ -81,7 +81,7 @@ Cell* builtin_int_to_char( [[ maybe_unused ]] const Lex* e, const Cell* a)
  * non-decreasing, or monotonically non-increasing. */
 
 /* (char=? char1 char2 char3 ... ) */
-Cell* builtin_char_equal_pred( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_char_equal_pred( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = check_arg_types(a, CELL_CHAR, "char=?");
     if (err) { return err; }
@@ -97,7 +97,7 @@ Cell* builtin_char_equal_pred( [[ maybe_unused ]] const Lex* e, const Cell* a)
 
 
 /* (char<? char1 char2 char3 ... ) */
-Cell* builtin_char_lt_pred( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_char_lt_pred( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = check_arg_types(a, CELL_CHAR, "char<?");
     if (err) { return err; }
@@ -113,7 +113,7 @@ Cell* builtin_char_lt_pred( [[ maybe_unused ]] const Lex* e, const Cell* a)
 
 
 /* (char<=? char1 char2 char3 ... )   */
-Cell* builtin_char_lte_pred( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_char_lte_pred( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = check_arg_types(a, CELL_CHAR, "char<=?");
     if (err) { return err; }
@@ -129,7 +129,7 @@ Cell* builtin_char_lte_pred( [[ maybe_unused ]] const Lex* e, const Cell* a)
 
 
 /* (char>? char1 char2 char3 ... )   */
-Cell* builtin_char_gt_pred( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_char_gt_pred( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = check_arg_types(a, CELL_CHAR, "char>?");
     if (err) { return err; }
@@ -145,7 +145,7 @@ Cell* builtin_char_gt_pred( [[ maybe_unused ]] const Lex* e, const Cell* a)
 
 
 /* (char>=? char1 char2 char3 ... )   */
-Cell* builtin_char_gte_pred( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_char_gte_pred( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = check_arg_types(a, CELL_CHAR, "char>=?");
     if (err) { return err; }
@@ -169,7 +169,7 @@ Cell* builtin_char_gte_pred( [[ maybe_unused ]] const Lex* e, const Cell* a)
  * neither upper nor lower case. */
 
 /* (char-alphabetic? char) */
-Cell* builtin_char_alphabetic( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_char_alphabetic( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_EXACT(a, 1, "char-alphabetic?");
     if (err) { return err; }
@@ -183,7 +183,7 @@ Cell* builtin_char_alphabetic( [[ maybe_unused ]] const Lex* e, const Cell* a)
 
 
 /* (char-whitespace? char) */
-Cell* builtin_char_whitespace( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_char_whitespace( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_EXACT(a, 1, "char-whitespace?");
     if (err) { return err; }
@@ -197,7 +197,7 @@ Cell* builtin_char_whitespace( [[ maybe_unused ]] const Lex* e, const Cell* a)
 
 
 /* (char-numeric? char) */
-Cell* builtin_char_numeric( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_char_numeric( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_EXACT(a, 1, "char-numeric?");
     if (err) { return err; }
@@ -211,7 +211,7 @@ Cell* builtin_char_numeric( [[ maybe_unused ]] const Lex* e, const Cell* a)
 
 
 /* (char-upper-case? letter) */
-Cell* builtin_char_upper_case( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_char_upper_case( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_EXACT(a, 1, "char-upper-case?");
     if (err) { return err; }
@@ -225,7 +225,7 @@ Cell* builtin_char_upper_case( [[ maybe_unused ]] const Lex* e, const Cell* a)
 
 
 /* (char-lower-case? letter) */
-Cell* builtin_char_lower_case( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_char_lower_case( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_EXACT(a, 1, "char-lower-case?");
     if (err) { return err; }
@@ -243,7 +243,7 @@ Cell* builtin_char_lower_case( [[ maybe_unused ]] const Lex* e, const Cell* a)
  * returns the uppercase member of the pair, provided that both characters are supported by the
  * Scheme implementation. Note that language-sensitive casing pairs are not used. If the argument is
  * not the lowercase member of such a pair, it is returned. */
-Cell* builtin_char_upcase( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_char_upcase( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_EXACT(a, 1, "char-upcase");
     if (err) { return err; }
@@ -261,7 +261,7 @@ Cell* builtin_char_upcase( [[ maybe_unused ]] const Lex* e, const Cell* a)
  * pair, returns the lowercase member of the pair, provided that both characters are supported by
  * the Scheme implementation. Note that language-sensitive casing pairs are not used. If the
  * argument is not the uppercase member of such a pair, it is returned. */
-Cell* builtin_char_downcase( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_char_downcase( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_EXACT(a, 1, "char-downcase");
     if (err) { return err; }
@@ -279,7 +279,7 @@ Cell* builtin_char_downcase( [[ maybe_unused ]] const Lex* e, const Cell* a)
  * returns the result. Note that language-sensitive folding is not used. If the argument is an
  * uppercase letter, the result will be either a lowercase letter or the same as the argument if the
  * lowercase letter does not exist or is not supported by the implementation. */
-Cell* builtin_char_foldcase( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_char_foldcase( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_EXACT(a, 1, "char-foldcase");
     if (err) { return err; }
@@ -296,7 +296,7 @@ Cell* builtin_char_foldcase( [[ maybe_unused ]] const Lex* e, const Cell* a)
 /* (digit-value char)
  * This procedure returns the numeric value (0 to 9) of its argument if it is a numeric digit (that
  * is, if char-numeric? returns #t), or #f on any other character. */
-Cell* builtin_digit_value( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_digit_value( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_EXACT(a, 1, "digit-value");
     if (err) { return err; }
@@ -320,7 +320,7 @@ Cell* builtin_digit_value( [[ maybe_unused ]] const Lex* e, const Cell* a)
  * their arguments before they were compared. */
 
 /* (char-ci=? char1 char2 char3 ... ) */
-Cell* builtin_char_equal_ci( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_char_equal_ci( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = check_arg_types(a, CELL_CHAR, "char-ci=?");
     if (err) { return err; }
@@ -338,7 +338,7 @@ Cell* builtin_char_equal_ci( [[ maybe_unused ]] const Lex* e, const Cell* a)
 
 
 /* (char-ci<? char1 char2 char3 ... ) */
-Cell* builtin_char_lt_ci( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_char_lt_ci( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = check_arg_types(a, CELL_CHAR, "char-ci<?");
     if (err) { return err; }
@@ -356,7 +356,7 @@ Cell* builtin_char_lt_ci( [[ maybe_unused ]] const Lex* e, const Cell* a)
 
 
 /* (char-ci<=? char1 char2 char3 ... ) */
-Cell* builtin_char_lte_ci( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_char_lte_ci( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = check_arg_types(a, CELL_CHAR, "char-ci<=?");
     if (err) { return err; }
@@ -374,7 +374,7 @@ Cell* builtin_char_lte_ci( [[ maybe_unused ]] const Lex* e, const Cell* a)
 
 
 /* (char-ci>? char1 char2 char3 ... ) */
-Cell* builtin_char_gt_ci( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_char_gt_ci( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = check_arg_types(a, CELL_CHAR, "char-ci>?");
     if (err) { return err; }
@@ -392,7 +392,7 @@ Cell* builtin_char_gt_ci( [[ maybe_unused ]] const Lex* e, const Cell* a)
 
 
 /* (char-ci>=? char1 char2 char3 ... ) */
-Cell* builtin_char_gte_ci( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_char_gte_ci( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = check_arg_types(a, CELL_CHAR, "char-ci>=?");
     if (err) { return err; }

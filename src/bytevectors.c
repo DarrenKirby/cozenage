@@ -240,7 +240,7 @@ size_t get_bv_width(const bv_t type)
  * (bytevector byte ... symbol)
  * Returns a newly allocated bytevector containing its arguments. If the optional symbol arg is passed (one of 'u8, 's8,
  * 'u16, 's16 etc...) then the bytevector will be initialized as that type. Default is u8. */
-Cell* builtin_bytevector( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_bytevector( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     /* Return empty u8 bv if no args. */
     if (a->count == 0) {
@@ -302,7 +302,7 @@ Cell* builtin_bytevector( [[ maybe_unused ]] const Lex* e, const Cell* a)
 
 /* (bytevector-length bytevector)
  * Returns the length in bytes of bytevector as an exact integer. */
-Cell* builtin_bytevector_length( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_bytevector_length( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_EXACT(a, 1, "bytevector-length");
     if (err) { return err; }
@@ -315,7 +315,7 @@ Cell* builtin_bytevector_length( [[ maybe_unused ]] const Lex* e, const Cell* a)
 
 /* (bytevector-ref bytevector k)
  * Returns the kth byte of bytevector. */
-Cell* builtin_bytevector_ref( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_bytevector_ref( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_EXACT(a, 2, "bytevector-ref");
     if (err) { return err; }
@@ -353,7 +353,7 @@ Cell* builtin_bytevector_ref( [[ maybe_unused ]] const Lex* e, const Cell* a)
 /* (bytevector-set! bytevector k byte)
  * It is an error if k is not a valid index of the bytevector.
  * This procedure stores byte in the kth position of bytevector. */
-Cell* builtin_bytevector_set_bang( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_bytevector_set_bang( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_EXACT(a, 3, "bytevector-set!");
     if (err) { return err; }
@@ -420,7 +420,7 @@ Cell* builtin_bytevector_set_bang( [[ maybe_unused ]] const Lex* e, const Cell* 
  * then all elements of the bytevector are initialized to byte, otherwise the contents of each
  * element are set to 0. The optional third symbol argument is one of 'u8 's8 'u16 's16 'u32 or 's32,
  * the default is a regular u8 bytevector.*/
-Cell* builtin_make_bytevector( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_make_bytevector( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_RANGE(a, 1, 3, "make-bytevector");
     if (err) { return err; }
@@ -502,7 +502,7 @@ Cell* builtin_make_bytevector( [[ maybe_unused ]] const Lex* e, const Cell* a)
  * (bytevector-copy bytevector start)
  * (bytevector-copy bytevector start end)
  * Returns a newly allocated bytevector containing the bytes in bytevector between start and end. */
-Cell* builtin_bytevector_copy( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_bytevector_copy( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_RANGE(a, 1, 3, "bytevector-copy");
     if (err) { return err; }
@@ -567,7 +567,7 @@ Cell* builtin_bytevector_copy( [[ maybe_unused ]] const Lex* e, const Cell* a)
  * Copies the bytes of bytevector 'from' between start and end to bytevector 'to' , starting at 'at' . The order in which
  * bytes are copied is unspecified, except that if the source and destination overlap, copying takes place as if the
  * source is first copied into a temporary bytevector and then into the destination. */
-Cell* builtin_bytevector_copy_bang( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_bytevector_copy_bang( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_RANGE(a, 3, 5, "bytevector-copy!");
     if (err) { return err; }
@@ -667,7 +667,7 @@ Cell* builtin_bytevector_copy_bang( [[ maybe_unused ]] const Lex* e, const Cell*
 /* (bytevector-append bytevector ...)
 * Returns a newly allocated bytevector whose elements are
 the concatenation of the elements in the given byte vectors. */
-Cell* builtin_bytevector_append( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_bytevector_append( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = check_arg_types(a, CELL_BYTEVECTOR, "bytevector-append");
     if (err) { return err; }
@@ -708,7 +708,7 @@ Cell* builtin_bytevector_append( [[ maybe_unused ]] const Lex* e, const Cell* a)
  * (utf8->string bytevector start end)
  * The utf8->string procedure decodes the bytes of a bytevector between start and end and returns the corresponding
  * string. */
-Cell* builtin_utf8_string( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_utf8_string( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_RANGE(a, 1, 3, "utf8->string");
     if (err) { return err; }
@@ -792,7 +792,7 @@ Cell* builtin_utf8_string( [[ maybe_unused ]] const Lex* e, const Cell* a)
  * (string->utf8 string start end)
  *  The string->utf8 procedure encodes the characters of a string between start and end and returns the corresponding
  *  bytevector. */
-Cell* builtin_string_utf8( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_string_utf8( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_RANGE(a, 1, 3, "string->utf8");
     if (err) { return err; }

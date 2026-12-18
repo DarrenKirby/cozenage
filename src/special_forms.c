@@ -270,9 +270,8 @@ HandlerResult sf_define(Lex* e, Cell* a)
 /* (quote ⟨datum⟩) OR '⟨datum⟩
  * (quote ⟨datum⟩) evaluates to ⟨datum⟩. ⟨Datum⟩ can be any external representation of a Scheme
  * object. This notation is used to include literal constants in Scheme code. */
-HandlerResult sf_quote(Lex* e, Cell* a)
+HandlerResult sf_quote( [[maybe_unused]] Lex* e, Cell* a)
 {
-    (void)e;
     if (a->count != 1) {
         return return_val(make_cell_error(
             "quote: takes exactly one argument",

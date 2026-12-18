@@ -45,7 +45,6 @@ static Cell* vector_reverse(const Cell* v)
 
 static Cell* bytevector_reverse(const Cell* v)
 {
-    (void)v;
     const bv_t type = v->bv->type;
     const int32_t len = v->count;
     Cell* result = make_cell_bytevector(type, len);
@@ -136,7 +135,6 @@ static char* unicode_reverse(const char* input, const int32_t byte_len)
 
 static Cell* string_reverse(const Cell* v)
 {
-    (void)v;
     const char* the_string = v->str;
     const int32_t len = v->count;
 
@@ -424,7 +422,6 @@ static Cell* sort_vector(Cell* vec, const Cell_t type) {
 
 Cell* builtin_len(const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "len");
     if (err) { return err; }
 
@@ -461,7 +458,6 @@ Cell* builtin_len(const Lex* e, const Cell* a)
  * (idx <seq object> start end step) */
 Cell* builtin_idx(const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_RANGE(a, 2, 4, "idx");
     if (err) { return err; }
 
@@ -493,7 +489,6 @@ Cell* builtin_idx(const Lex* e, const Cell* a)
 
 Cell* builtin_rev(const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "rev");
     if (err) { return err; }
     switch (a->cell[0]->type) {
@@ -517,7 +512,6 @@ Cell* builtin_rev(const Lex* e, const Cell* a)
  *  numbers can be sorted. */
 Cell* builtin_sort(const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "sort");
     if (err) { return err; }
 
@@ -574,7 +568,6 @@ Cell* builtin_sort(const Lex* e, const Cell* a)
 
 Cell* builtin_sort_bang(const Lex* e, const Cell* a)
 {
-    (void)e;
     Cell* err = CHECK_ARITY_EXACT(a, 1, "sort");
     if (err) { return err; }
 

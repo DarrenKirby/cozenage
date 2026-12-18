@@ -23,8 +23,8 @@
 #include <stdint.h>
 #include <sys/resource.h>
 
-#define FALLBACK_STACK  (8u * 1024 * 1024)    /* if rlimit is unusable */
-#define STACK_MARGIN    (512u * 1024)         /* headroom for GC, printer, etc. */
+#define FALLBACK_STACK  8388608 /* 8 * 1024 * 1024; if rlimit is unusable */
+#define STACK_MARGIN    524288  /* 512 * 1024; headroom for GC, printer, etc. */
 
 uintptr_t stack_floor;
 

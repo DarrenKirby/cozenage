@@ -28,7 +28,7 @@
 
 /* (not obj )
  * The not procedure returns #t if obj is false, and returns #f otherwise. */
-Cell* builtin_not( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_not( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     Cell* err = CHECK_ARITY_EXACT(a, 1, "not");
     if (err) { return err; }
@@ -41,7 +41,7 @@ Cell* builtin_not( [[ maybe_unused ]] const Lex* e, const Cell* a)
 
 /* (boolean=? boolean1 boolean2 boolean3 ... )
  * Returns #t if all the arguments are booleans and all are #t or all are #f. */
-Cell* builtin_boolean( [[ maybe_unused ]] const Lex* e, const Cell* a)
+Cell* builtin_boolean( [[maybe_unused]] const Lex* e, const Cell* a)
 {
     /* Return #t if no args. */
     if (a->count == 0) {
